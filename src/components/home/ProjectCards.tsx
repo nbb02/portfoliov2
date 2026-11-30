@@ -437,3 +437,79 @@ export function RecyclingPlatformCard({
     </Link>
   )
 }
+
+export function DevCPCard({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      to="/projects/devcp"
+      className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl bg-[#11161D] p-6 text-white shadow-xl spotlight-card ${className}`}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={GRID_PATTERN}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-teal-400/10 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-xl">
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/projects/devcp/icon.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-xl"
+            />
+            <p className="text-[10px] font-semibold text-sky-300">
+              Windows desktop app · 2026
+            </p>
+          </div>
+          <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+            DevCP
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            A 34 px island at the top of Windows: live CPU, RAM, disk and GPU,
+            every project and app you have running, what is playing and what
+            just pinged. One window instead of Task Manager, a terminal and a
+            folder window.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {["Tauri", "Rust", "Local-first", "2.69 MB installer"].map(
+              (tag) => (
+                <TagPill key={tag} tag={tag} dark />
+              ),
+            )}
+          </div>
+        </div>
+
+        <div className="relative hidden shrink-0 lg:block">
+          <span
+            className="pointer-events-none absolute -inset-4 rounded-[26px] bg-gradient-to-b from-sky-400/20 to-transparent blur-2xl"
+            aria-hidden="true"
+          />
+          <img
+            src="/assets/projects/devcp/peek.png"
+            alt=""
+            width={720}
+            height={312}
+            loading="lazy"
+            className="relative w-[320px] rounded-xl border border-white/10 shadow-2xl"
+          />
+        </div>
+      </div>
+
+      <div className="relative mt-6 flex items-center justify-between gap-3">
+        <span className="text-sm font-semibold">View project</span>
+        <Arrow />
+      </div>
+    </Link>
+  )
+}

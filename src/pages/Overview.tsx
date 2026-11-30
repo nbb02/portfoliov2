@@ -1,6 +1,7 @@
 import { useRef } from "react"
 import {
   ClientPortalCard,
+  DevCPCard,
   EcommerceCard,
   FinanceCard,
   HuntXPCard,
@@ -78,6 +79,7 @@ export default function Overview() {
           data-showup-targets=":scope > *"
           className="grid grid-cols-1 gap-4 [perspective:1200px] sm:grid-cols-2"
         >
+          <DevCPCard className="sm:col-span-2" />
           <PrintSetCard />
           <HuntXPCard />
           <FinanceCard />

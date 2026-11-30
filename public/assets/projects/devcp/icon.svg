@@ -1,0 +1,53 @@
+<!DOCTYPE svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tile-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#0A0D13"/>
+    </linearGradient>
+    <linearGradient id="tile-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="quad-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="quad-purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E879F9"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="quad-indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A5B4FC"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="quad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="shield-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="40" y="40" width="944" height="944" rx="180" fill="url(#tile-bg)"/>
+  <rect x="41" y="41" width="942" height="942" rx="179" fill="none" stroke="url(#tile-rim)" stroke-width="4"/>
+
+  <!-- 4 Big Color Tiles (CPU, RAM, Disk, GPU) -->
+  <rect x="120" y="120" width="360" height="360" rx="54" fill="url(#quad-cyan)"/>
+  <rect x="544" y="120" width="360" height="360" rx="54" fill="url(#quad-purple)"/>
+  <rect x="120" y="544" width="360" height="360" rx="54" fill="url(#quad-indigo)"/>
+  <rect x="544" y="544" width="360" height="360" rx="54" fill="url(#quad-teal)"/>
+
+  <!-- Command Cutout Shield -->
+  <rect x="220" y="240" width="584" height="544" rx="88" fill="url(#shield-bg)"/>
+  <rect x="220" y="240" width="584" height="544" rx="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="12"/>
+
+  <!-- Developer Prompt Chevron (>) -->
+  <path d="M 336 366 L 504 512 L 336 658" fill="none" stroke="#38BDF8" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cursor (_) -->
+  <line x1="576" y1="658" x2="700" y2="658" stroke="#FFFFFF" stroke-width="96" stroke-linecap="round"/>
+</svg>

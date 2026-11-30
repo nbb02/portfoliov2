@@ -19,6 +19,7 @@ const INTROS: Record<string, Intro> = {
   "/projects/recycling-platform": { title: "curtain", stack: "flip" },
   "/projects/virtual-office": { title: "scramble", stack: "flip" },
   "/projects/printset": { title: "type", stack: "shine" },
+  "/projects/devcp": { title: "curtain", stack: "pop" },
 }
 
 const TITLES: TitleIntro[] = ["curtain", "type", "scramble", "blur"]

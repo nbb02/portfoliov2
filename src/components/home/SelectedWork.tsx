@@ -6,6 +6,7 @@ import HeadlineFill from "./HeadlineFill"
 import { useShowUp } from "../projects/useShowUp"
 import {
   ClientPortalCard,
+  DevCPCard,
   FinanceCard,
   HuntXPCard,
   LoadBalancerCard,
@@ -82,6 +83,7 @@ export default function SelectedWork() {
             data-showup-targets=":scope > *"
             className="mt-4 grid grid-cols-1 gap-4 [perspective:1200px] sm:grid-cols-2"
           >
+            <DevCPCard className="sm:col-span-2" />
             <PrintSetCard />
             <HuntXPCard />
             <FinanceCard />

@@ -16,6 +16,7 @@ const TABS = [
   { to: "/projects/recycling-platform", label: "Recycling Platform" },
   { to: "/projects/virtual-office", label: "Virtual Spaces" },
   { to: "/projects/printset", label: "PrintSet", end: true },
+  { to: "/projects/devcp", label: "DevCP" },
 ]
 
 export default function Projects() {

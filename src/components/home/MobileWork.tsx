@@ -22,6 +22,7 @@ interface Project {
   art?: ComponentType<{ className?: string }>
   artClass?: string
   texture?: "grid" | "dots"
+  wide?: boolean
 }
 
 const GRID_PATTERN = {
@@ -93,6 +94,16 @@ const SYSTEMS: Project[] = [
 
 const SIDE_BUILDS: Project[] = [
   {
+    id: "devcp",
+    title: "DevCP",
+    to: "/projects/devcp",
+    eyebrow: "Windows desktop app · 2026",
+    body: "",
+    tags: ["Tauri"],
+    image: "/assets/projects/devcp/peek.png",
+    wide: true,
+  },
+  {
     id: "printset",
     title: "PrintSet",
     to: "/projects/printset",
@@ -163,7 +174,11 @@ function Tile({ project, compact }: { project: Project; compact?: boolean }) {
     <Link
       to={project.to}
       className={`group relative flex flex-col justify-end overflow-hidden rounded-xl bg-[#11161D] ${
-        compact ? "aspect-square p-2" : "aspect-[4/3.1] p-2.5"
+        project.wide
+          ? "col-span-2 aspect-[4/3.1] p-2.5"
+          : compact
+            ? "aspect-square p-2"
+            : "aspect-[4/3.1] p-2.5"
       }`}
     >
       {project.image ? (
@@ -370,7 +385,7 @@ export default function MobileWork() {
             </h3>
           </div>
           <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
-            4
+            5
           </span>
         </div>
       </div>
@@ -389,7 +404,7 @@ export default function MobileWork() {
         to="/projects"
         className="mt-5 flex items-center justify-center rounded-full bg-[#11161D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
       >
-        All 9 projects →
+        All 10 projects →
       </Link>
     </div>
   )
