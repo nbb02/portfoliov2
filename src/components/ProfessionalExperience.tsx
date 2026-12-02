@@ -9,15 +9,10 @@ import {
   type RefObject,
 } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import {
-  Center,
-  Environment,
-  Float,
-  OrbitControls,
-  useGLTF,
-} from "@react-three/drei"
+import { Center, Float, OrbitControls, useGLTF } from "@react-three/drei"
 import * as THREE from "three"
 import { useScrollOffset } from "./hero/useScrollOffset"
+import FallbackEnvironment from "./hero/FallbackEnvironment"
 import type { RoleItem } from "./journeyRoles"
 const sunModelUrl = "/assets/sun/sun/scene.gltf"
 const moonModelUrl = "/assets/moon/scene.gltf"
@@ -83,10 +78,6 @@ const ROLES: RoleItem[] = [
 ]
 
 const MOTION_START = 0.18
-
-// Fraction of the sticky journey scroll the day-to-night palette spans, so
-// night is fully reached with room left to read the last cards.
-const SCENE_SCROLL_SPAN = 0.78
 
 function lerp(start: number, end: number, t: number) {
   return Math.round(start + (end - start) * t)
@@ -314,7 +305,9 @@ function SkyOrb({
         <Canvas
         className="sky-model-canvas"
         camera={{ position: [0, 0, 9], fov: body === "sun" ? 32 : 30 }}
-        dpr={[1, 2]}
+        /* A soft, blurred sphere at 168px: 1.5x is indistinguishable from 2x
+           and draws 44% fewer pixels. */
+        dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
         /*
          * "never", not "demand": OrbitControls' autoRotate invalidates every
@@ -334,11 +327,9 @@ function SkyOrb({
         <Suspense fallback={null}>
           <SkyScene body={body} modelUrl={modelUrl} />
         </Suspense>
-        {/* The environment's HDRI is remote; suspending it here would keep the
-            orb dark until the download lands. */}
-        <Suspense fallback={null}>
-          <Environment preset={body === "sun" ? "sunset" : "night"} />
-        </Suspense>
+        {/* A painted 64x32 gradient instead of a remote HDRI: the two presets
+            cost 3 MB, two PMREM passes and a material recompile when they land. */}
+        <FallbackEnvironment />
 
         <OrbitControls
           enablePan={false}
@@ -372,11 +363,9 @@ export default function ProfessionalExperience({
   const sectionPanelRef = useRef<HTMLDivElement>(null)
   const sunRef = useRef<HTMLDivElement>(null)
   const moonRef = useRef<HTMLDivElement>(null)
-  const [isNight, setIsNight] = useState(false)
-  const [showHint, setShowHint] = useState(true)
   const [showSky, setShowSky] = useState(!atmosphere)
-  /* Once the sky has been built it stays: two contexts and a 5 MB model are
-     cheaper to keep than to rebuild mid-scroll on the way back up. */
+  /* Once the sky has been built it stays: two contexts are cheaper to keep
+     than to rebuild mid-scroll on the way back up. */
   const [skyReady, setSkyReady] = useState(!atmosphere)
   const initialScene = buildSceneStyles(0)
 
@@ -418,13 +407,13 @@ export default function ProfessionalExperience({
         inRange = entries.some((entry) => entry.isIntersecting)
         /*
          * Keep observing and unmount outside a generous margin: two contexts
-         * plus two HDRI environments are most of the page's WebGL budget.
-         * Building them just over a screen early means the sun is lit by the
-         * time the journey is on screen when scrolling back up.
+         * are most of the page's WebGL budget. Warm them two and a half screens
+         * out, like the hero, so the parse and shader compile finish while the
+         * visitor is still reading the section above.
          */
         sync()
       },
-      { rootMargin: "1200px 0px" },
+      { rootMargin: "250% 0px" },
     )
 
     observer.observe(section)
@@ -567,20 +556,17 @@ export default function ProfessionalExperience({
     if (atmosphere) {
       updateTimeline(0)
 
-      const isDesktop = window.matchMedia("(min-width: 769px)").matches
       let currentState = 0
-      let hintVisible = true
       let sceneFrame = 0
 
       const easeInOut = (t: number) =>
         t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
 
-      /* The phone crossfades day into night over 1.6s; this is that tween. */
+      /* Day crossfades into night over 1.6s; this is that tween. */
       const setScene = (nextState: number) => {
         if (nextState === currentState) return
 
         currentState = nextState
-        setIsNight(nextState === 1)
         cancelAnimationFrame(sceneFrame)
 
         if (prefersReducedMotion) {
@@ -600,41 +586,21 @@ export default function ProfessionalExperience({
         sceneFrame = requestAnimationFrame(tick)
       }
 
-      if (isDesktop) {
-        // Desktop drives the palette from scroll distance rather than a fixed
-        // duration, so a fast flick still lands on the right scene.
-        driveRef.current = (progress) => {
-          const sceneTarget = clamp(progress / SCENE_SCROLL_SPAN)
+      /*
+       * The section scrolls like any other now, so the palette is driven by its
+       * passage through the viewport: "top 45%" to "bottom 40%", the same range
+       * the pinned trigger used. The rect is read here because that range is
+       * viewport-relative, not section-relative.
+       */
+      driveRef.current = () => {
+        const rect = shell.getBoundingClientRect()
+        const scrollY = window.scrollY
+        const start = scrollY + rect.top - window.innerHeight * 0.45
+        const end = scrollY + rect.bottom - window.innerHeight * 0.4
+        const progress = clamp((scrollY - start) / Math.max(1, end - start))
 
-          state.progress = sceneTarget
-          renderScene()
-
-          const shouldShowHint = sceneTarget < 0.8
-          if (shouldShowHint !== hintVisible) {
-            hintVisible = shouldShowHint
-            setShowHint(shouldShowHint)
-          }
-
-          setIsNight(sceneTarget >= 0.5)
-          updateTimeline(clamp((progress - 0.08) / 0.58))
-        }
-      } else {
-        /*
-         * Phones keep the viewport-anchored range the trigger used: "top 45%"
-         * to "bottom 40%" of the panel, so the palette flips where it always
-         * did. The rect is read here because that range is viewport-relative,
-         * not section-relative.
-         */
-        driveRef.current = () => {
-          const rect = shell.getBoundingClientRect()
-          const scrollY = window.scrollY
-          const start = scrollY + rect.top - window.innerHeight * 0.45
-          const end = scrollY + rect.bottom - window.innerHeight * 0.4
-          const progress = clamp((scrollY - start) / Math.max(1, end - start))
-
-          updateTimeline(progress)
-          setScene(progress > 0 ? 1 : 0)
-        }
+        updateTimeline(progress)
+        setScene(progress > 0 ? 1 : 0)
       }
 
       return () => {
@@ -774,24 +740,6 @@ export default function ProfessionalExperience({
             </div>
           )}
         </div>
-
-        {atmosphere && (
-          <div
-            className={`journey-scroll-hint ${
-              showHint ? "" : "journey-scroll-hint--hidden"
-            }`}
-            role="status"
-            aria-live="polite"
-            aria-hidden={!showHint}
-          >
-            <span>
-              {isNight ? "Keep scrolling" : "Scroll to switch to night"}
-            </span>
-            <span className="journey-hint-arrow" aria-hidden="true">
-              ↓
-            </span>
-          </div>
-        )}
       </div>
     </section>
   )

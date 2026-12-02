@@ -454,7 +454,6 @@ h4 {
 
 .professional-scroll-shell {
   position: relative;
-  height: 200vh;
 }
 
 .journey-v2-fallback {
@@ -474,8 +473,7 @@ h4 {
 }
 
 .professional-section {
-  position: sticky;
-  top: 0;
+  position: relative;
   overflow: hidden;
   min-height: 100vh;
   width: 100%;
@@ -770,14 +768,12 @@ h4 {
 
 @media (max-width: 768px) {
   .journey-v2 {
-    height: auto;
     /* The clouds are painted past the edge and the panel stops clipping them
        here, which otherwise gives the whole page a horizontal scrollbar. */
     overflow-x: clip;
   }
 
   .journey-v2 .professional-section {
-    position: relative;
     min-height: auto;
     overflow: visible;
   }
@@ -1079,67 +1075,6 @@ h4 {
   .professional-birds {
     transition: none;
   }
-}
-
-/* Journey scroll cue */
-.journey-scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 1.5rem;
-  z-index: 5;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--experience-card-border, rgba(15, 23, 42, 0.12));
-  border-radius: 999px;
-  background: var(--experience-card-bg, rgba(255, 255, 255, 0.7));
-  padding: 0.5rem 0.9rem;
-  color: var(--experience-role-meta, #334155);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  pointer-events: none;
-  backdrop-filter: blur(8px);
-}
-
-.journey-hint-arrow {
-  display: inline-block;
-  animation: journeyHintBounce 1.4s ease-in-out infinite;
-}
-
-@keyframes journeyHintBounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(4px);
-  }
-}
-
-@media (max-width: 768px) {
-  .journey-scroll-hint {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-hint-arrow {
-    animation: none;
-  }
-}
-
-.journey-scroll-hint {
-  transition:
-    opacity 220ms ease,
-    transform 220ms ease;
-}
-
-.journey-scroll-hint--hidden {
-  opacity: 0;
-  transform: translate(-50%, 8px);
 }
 
 /* Project showcase tabs */
