@@ -14,7 +14,6 @@ studies.
 - `/references` — credits and asset licenses
 - `/v1` — preserved v1 portfolio
 - `/desktop` — 3D desktop easter egg
-- `/stats` — visitor dashboard, **dev-only**
 
 ## Setup
 
@@ -23,10 +22,22 @@ npm install
 npm run dev
 ```
 
-The Firebase web config lives in `src/lib/firebaseConfig.ts`. It is public by
-design (it ships in the client bundle); security is enforced with Firestore
-rules, App Check, and API-key restrictions. Keeping it in version control means
-the build works on a fresh clone and in CI with no extra setup.
+## Analytics
+
+Page views and Core Web Vitals come from Cloudflare Web Analytics through the
+beacon in `index.html`. It is cookieless and only loads when
+`VITE_CF_ANALYTICS_TOKEN` is set, so local dev is never counted. Single-page
+route changes are measured automatically.
+
+To enable it, add the site in the Cloudflare dashboard (Web Analytics -> Add a
+site), then copy the token into `.env.local`:
+
+```bash
+VITE_CF_ANALYTICS_TOKEN=...
+```
+
+The token is public once it is inlined into the built HTML; that is expected for
+this kind of beacon.
 
 ## Scripts
 

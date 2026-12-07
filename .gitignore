@@ -22,7 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-firebase.json
 
 # Local-only notes and context
 .local/

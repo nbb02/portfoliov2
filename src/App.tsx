@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect } from "react"
 import { Route, Routes } from "react-router-dom"
 import { useLocation, useNavigationType } from "react-router-dom"
 import HomeV2 from "./pages/HomeV2"
-import { trackPageVisit } from "./lib/visitorTracker"
 
 const Profile = lazy(() => import("./pages/Profile"))
 const Desktop = lazy(() => import("./pages/Desktop"))
@@ -11,9 +10,6 @@ const Projects = lazy(() => import("./pages/Projects"))
 const Overview = lazy(() => import("./pages/Overview"))
 const References = lazy(() => import("./pages/References"))
 const NotFound = lazy(() => import("./pages/NotFound"))
-const Stats = import.meta.env.DEV
-  ? lazy(() => import("./pages/Stats"))
-  : null
 const ViTech = lazy(() => import("./components/desktop/vitech"))
 const LoadBalancerMonitoring = lazy(
   () => import("./components/projects/load-balancer-monitoring"),
@@ -53,29 +49,10 @@ function ScrollToTop() {
   return null
 }
 
-function VisitorTracking() {
-  const location = useLocation()
-
-  useEffect(() => {
-    const path = `${location.pathname}${location.search}${location.hash}`
-    /*
-     * Analytics is not on the critical path: importing the Firestore SDK on the
-     * route change raced the hero's own chunks for the first load.
-     */
-    const idle = window.requestIdleCallback(() => void trackPageVisit(path), {
-      timeout: 3000,
-    })
-    return () => window.cancelIdleCallback(idle)
-  }, [location.pathname, location.search, location.hash])
-
-  return null
-}
-
 export default function App() {
   return (
     <>
       <ScrollToTop />
-      <VisitorTracking />
       <Suspense
         fallback={<div className="route-fallback" aria-hidden="true" />}
       >
@@ -100,9 +77,6 @@ export default function App() {
             />
           </Route>
           <Route path="/references" element={<References />} />
-          {import.meta.env.DEV && Stats && (
-            <Route path="/stats" element={<Stats />} />
-          )}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
