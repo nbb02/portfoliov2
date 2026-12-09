@@ -225,11 +225,11 @@ export default function VirtualSpaces() {
       links={[
         {
           label: "Download v0.1.0",
-          href: "https://github.com/nbb02/virtual-office/releases/tag/v0.1.0",
+          href: "https://github.com/nbb02/virtual-spaces/releases/tag/v0.1.0",
         },
         {
           label: "Source on GitHub",
-          href: "https://github.com/nbb02/virtual-office",
+          href: "https://github.com/nbb02/virtual-spaces",
         },
       ]}
       meta={[
