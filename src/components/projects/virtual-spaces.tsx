@@ -222,16 +222,6 @@ export default function VirtualSpaces() {
         "Tailwind",
       ]}
       tags={["Local-first", "3D", "Desktop + web", "Agent presence"]}
-      links={[
-        {
-          label: "Download v0.1.0",
-          href: "https://github.com/nbb02/virtual-spaces/releases/tag/v0.1.0",
-        },
-        {
-          label: "Source on GitHub",
-          href: "https://github.com/nbb02/virtual-spaces",
-        },
-      ]}
       meta={[
         { label: "Role", value: "Design, frontend, local backend — solo" },
         { label: "Timeline", value: "2026" },
