@@ -1,11 +1,11 @@
 import { Suspense, useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { OrbitControls, useGLTF, Float, Environment } from "@react-three/drei"
+import { OrbitControls, useGLTF, Float } from "@react-three/drei"
 import type { GLTF } from "three-stdlib"
 import * as THREE from "three"
 import { useInView } from "./useInView"
 import FallbackEnvironment from "./hero/FallbackEnvironment"
-const modelUrl = "/assets/rubiks_cube/rubiks_cube/rubiks_cube.gltf"
+const modelUrl = "/assets/rubiks_cube/rubiks_cube/rubiks_cube.glb"
 
 export default function Rubiks() {
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -36,6 +36,7 @@ export default function Rubiks() {
       {near && (
         <Canvas
           camera={{ position: [0, 40, 5], fov: 20 }}
+          dpr={[1, 1.5]}
           style={{ background: "transparent" }}
           gl={{ alpha: true, antialias: true }}
           frameloop={inView ? "always" : "never"}
@@ -50,9 +51,6 @@ export default function Rubiks() {
           </Float>
         </Suspense>
         <FallbackEnvironment />
-        <Suspense fallback={null}>
-          <Environment preset="studio" environmentIntensity={0.6} />
-        </Suspense>
 
         <OrbitControls
           enablePan={false}

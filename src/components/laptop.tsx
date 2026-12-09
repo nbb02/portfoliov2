@@ -1,7 +1,6 @@
 import * as THREE from "three"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import {
-  Environment,
   useGLTF,
   ContactShadows,
   OrbitControls,
@@ -12,19 +11,15 @@ import type { RefObject } from "react"
 import { useNavigate } from "react-router-dom"
 import type { GLTF, OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import laptopModelUrl from "../assets/laptop/mac-draco.glb"
-import fallbackScreenUrl from "../assets/hero/screen-panel.jpg"
+import fallbackScreenUrl from "../assets/hero/screen-panel.webp"
 import { TbHandClick } from "react-icons/tb"
 import { useInView } from "./useInView"
 import { useMediaQuery } from "./useMediaQuery"
-import GithubPanel from "./hero/GithubPanel"
 import {
   HERO_PANEL_KEY,
-  HERO_PANEL_WIDTH,
   PHONE_PANEL_KEY,
-  PHONE_PANEL_WIDTH,
   SCREEN_PANEL_WIDTH,
   cachedScreenCanvas,
-  capturePanel,
 } from "./hero/panelCapture"
 import { fitScreenMap, screenTexture } from "./hero/screenTextures"
 import FallbackEnvironment from "./hero/FallbackEnvironment"
@@ -341,8 +336,6 @@ function Model({
   )
 }
 
-useGLTF.preload(laptopModelUrl)
-
 export default function Laptop() {
   const navigate = useNavigate()
   const navigateToDesktop = () => navigate("/desktop")
@@ -357,117 +350,56 @@ export default function Laptop() {
    * narrower instead of squeezed.
    */
   const phone = useMediaQuery("(max-width: 639px)")
-  const panelWidth = phone ? PHONE_PANEL_WIDTH : HERO_PANEL_WIDTH
   const panelKey = phone ? PHONE_PANEL_KEY : HERO_PANEL_KEY
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const hostRef = useRef<HTMLDivElement>(null)
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const inView = useInView(wrapperRef, "50% 0px")
   /* Built once, then kept: a context is rebuilt far more often by unmounting
      than it is ever worth in saved memory. Drawing is still gated by `inView`. */
   const near = useInView(wrapperRef, "250% 0px", true)
-  const [screen, setScreen] = useState<THREE.Texture | null>(() => {
+  const cachedScreen = useMemo(() => {
     const canvas =
       cachedScreenCanvas(panelKey) ?? cachedScreenCanvas(SCREEN_PANEL_WIDTH)
     return canvas ? screenTexture(canvas, panelKey) : null
-  })
-  const [captureHost, setCaptureHost] = useState(false)
-
-  /* Show the cached capture for this layout straight away when there is one. */
-  useEffect(() => {
-    const cached = cachedScreenCanvas(panelKey)
-    if (cached) {
-      setScreen(screenTexture(cached, panelKey))
-      setCaptureHost(false)
-      return
-    }
-    setCaptureHost(true)
   }, [panelKey])
+  const [fallbackScreen, setFallbackScreen] = useState<THREE.Texture | null>(
+    null,
+  )
+  const screen = cachedScreen ?? fallbackScreen
 
-  /*
-   * The panel is mounted out of sight only long enough to be rasterised. That
-   * keeps the screen in step with `githubProfile` without anyone having to
-   * retake a screenshot of the profile page.
-   */
+  /* Load the static panel texture directly when no capture is cached so the
+     hero never blocks the main thread rasterising DOM. */
   useEffect(() => {
-    if (!captureHost) {
-      return
-    }
-
-    const node = hostRef.current
-    if (!node) {
-      return
-    }
+    if (cachedScreen) return
 
     let cancelled = false
-    const run = async () => {
-      try {
-        /*
-         * The page is captured at twice the width the screen is drawn, and the
-         * quad is tilted, so rasterising at the display's own DPR still leaves a
-         * 1× desktop with a 660 px source. Supersample the capture itself instead:
-         * the screen keeps detail without supersampling the whole GPU context.
-         */
-        const canvas = await capturePanel(node, panelWidth, {
-          pixelRatio: 2,
-          key: panelKey,
-        })
-        if (!cancelled) {
-          setScreen(screenTexture(canvas, panelKey))
-        }
-      } catch (error) {
-        if (import.meta.env.DEV) {
-          console.warn("[laptop] screen capture failed", error)
-        }
-        // Better a still of the panel than a blank laptop.
-        if (!cancelled) {
-          setScreen(
-            new THREE.TextureLoader().load(fallbackScreenUrl, (texture) => {
-              texture.colorSpace = THREE.SRGBColorSpace
-              texture.needsUpdate = true
-            }),
-          )
-        }
-      } finally {
-        if (!cancelled) {
-          setCaptureHost(false)
-        }
+    let loadedTexture: THREE.Texture | null = null
+    new THREE.TextureLoader().load(fallbackScreenUrl, (texture) => {
+      if (cancelled) {
+        texture.dispose()
+        return
       }
-    }
-
-    const idle = window.requestIdleCallback(run, { timeout: 2000 })
+      texture.colorSpace = THREE.SRGBColorSpace
+      texture.needsUpdate = true
+      loadedTexture = texture
+      setFallbackScreen(texture)
+    })
 
     return () => {
       cancelled = true
-      window.cancelIdleCallback(idle)
+      loadedTexture?.dispose()
     }
-  }, [captureHost, panelKey, panelWidth])
+  }, [cachedScreen])
 
   return (
     <div ref={wrapperRef} className="h-full w-full">
-      {captureHost && (
-        <div
-          ref={hostRef}
-          aria-hidden="true"
-          inert
-          style={{
-            position: "fixed",
-            top: 0,
-            left: -SCREEN_PANEL_WIDTH - 2000,
-            width: panelWidth,
-            zIndex: -1,
-            pointerEvents: "none",
-          }}
-        >
-          <GithubPanel />
-        </div>
-      )}
       {near && (
         <Canvas
           camera={{ position: [-5, 0, -15], fov: 55 }}
           dpr={[1.5, 2]}
           frameloop={inView ? "always" : "never"}
         >
+          <ambientLight intensity={0.35} />
           <pointLight position={[10, 10, 10]} intensity={1.5} />
           <Suspense fallback={null}>
             <group rotation={[0, Math.PI, 0]} position={[0, 1, 0]}>
@@ -478,12 +410,7 @@ export default function Laptop() {
               />
             </group>
           </Suspense>
-          {/* Its own boundary: the lid should paint from the point light while
-              the environment's HDRI is still on the wire. */}
           <FallbackEnvironment />
-          <Suspense fallback={null}>
-            <Environment preset="city" />
-          </Suspense>
           <ContactShadows
             position={[0, -4.5, 0]}
             scale={20}

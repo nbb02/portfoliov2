@@ -14,8 +14,8 @@ import * as THREE from "three"
 import { useScrollOffset } from "./hero/useScrollOffset"
 import FallbackEnvironment from "./hero/FallbackEnvironment"
 import type { RoleItem } from "./journeyRoles"
-const sunModelUrl = "/assets/sun/sun/scene.gltf"
-const moonModelUrl = "/assets/moon/scene.gltf"
+const sunModelUrl = "/assets/sun/sun/scene.glb"
+const moonModelUrl = "/assets/moon/scene.glb"
 
 export type { RoleItem }
 
@@ -413,7 +413,7 @@ export default function ProfessionalExperience({
          */
         sync()
       },
-      { rootMargin: "250% 0px" },
+      { rootMargin: "120% 0px" },
     )
 
     observer.observe(section)

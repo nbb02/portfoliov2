@@ -159,7 +159,7 @@ export default function GithubScene() {
      */
     const view = new IntersectionObserver(
       (entries) => setPanelNear(Boolean(entries[0]?.isIntersecting)),
-      { rootMargin: "300% 0px" },
+      { rootMargin: "150% 0px" },
     )
     view.observe(element)
 
