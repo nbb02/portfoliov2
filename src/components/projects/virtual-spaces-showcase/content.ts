@@ -29,9 +29,9 @@ export const project = {
     { label: "Role", value: "Design, frontend, local backend — solo" },
     {
       label: "Stack",
-      value: "React 18 · React Three Fiber · three.js · Vite · Tauri 2",
+      value: "React 18 · React Three Fiber · three.js · Rust · Tauri 2",
     },
-    { label: "Runtime", value: "Node 20 on 127.0.0.1 · no accounts, no cloud" },
+    { label: "Runtime", value: "Rust (Axum) on 127.0.0.1 · no Node, no cloud" },
     { label: "Year", value: "2026" },
   ],
 }
@@ -45,14 +45,14 @@ export const hero = {
 }
 
 export const stats: Stat[] = [
-  { value: "10.3k", unit: "lines", label: "of React across 53 modules" },
+  { value: "11.4k", unit: "lines", label: "of React across 58 modules" },
   {
-    value: "5",
-    unit: "bridges",
-    label: "local HTTP plugins, zero services to install",
+    value: "6",
+    unit: "routes",
+    label: "local Rust HTTP endpoints, zero services to install",
   },
   {
-    value: "60",
+    value: "57",
     unit: "nodes",
     label: "hand-authored walk graph, no physics engine",
   },
@@ -213,8 +213,8 @@ export const scenes: Scene[] = [
 
 export const architecture = {
   label: "03 — How it works",
-  title: "No Express. No WebSocket. No second process in the browser.",
-  body: "The whole app is one Vite project. Five plugins answer /api/* inside the dev server, and the desktop shell mounts the same five on a Node server. Both read the machine and return derived state — never log lines, never file paths, never commands from the request.",
+  title: "No Express. No WebSocket. No external runtime.",
+  body: "One embedded Rust server answers every /api/* route on 127.0.0.1 inside the desktop app—and Vite proxies /api to it during development. It reads the machine and returns derived state: never raw log lines, never arbitrary file paths, never commands from the request.",
   tiers: [
     {
       kicker: "In the tab",
@@ -228,12 +228,13 @@ export const architecture = {
     },
     {
       kicker: "Local server",
-      title: "Five bridges",
+      title: "Six Rust endpoints",
       items: [
         "GET /api/tools/status",
         "GET + POST /api/projects",
         "GET + PATCH /api/config",
         "GET /api/resources · /api/office",
+        "GET /api/memes/<file>",
       ],
     },
     {
@@ -241,9 +242,9 @@ export const architecture = {
       title: "Read, derive, answer",
       items: [
         ".local/settings.json",
-        "Agent logs + opencode.db",
-        "tasklist / ps process table",
-        "Dev servers, spawn and stop",
+        "Agent logs + rusqlite (read-only)",
+        "sysinfo + process table",
+        "Job Object dev-server lifecycle",
       ],
     },
   ],
@@ -257,7 +258,7 @@ export const architecture = {
 export const stack = {
   label: "04 — Stack",
   title: "A short dependency list, on purpose.",
-  body: "Six runtime packages. Each one is here because the alternative was worse, not because it was familiar.",
+  body: "A lean frontend paired with a native Rust backend. Each piece is here because the alternative was heavier or less reliable.",
   groups: ["Frontend", "3D", "Local backend", "Desktop"],
   items: [
     {
@@ -276,19 +277,19 @@ export const stack = {
       why: "Rooms and props merge into a handful of vertex-coloured meshes: no textures, one shadow map, no per-prop model loads.",
     },
     {
-      name: "Vite 6",
+      name: "Rust + Axum",
       group: "Local backend",
-      why: "The backend is five dev-server plugins. Nothing to install, nothing to start, and none of it ships in the production bundle.",
+      why: "A single embedded HTTP server on 127.0.0.1 serves both the built UI and all six /api/* routes — no Node runtime required.",
     },
     {
-      name: "Node built-ins",
+      name: "rusqlite + sysinfo",
       group: "Local backend",
-      why: "node:sqlite reads OpenCode's database read-only; tasklist and ps answer presence. No driver, no ORM, no new package.",
+      why: "Bundled SQLite reads OpenCode's database read-only, sysinfo samples CPU/RAM/GPU in-process, and Windows Job Objects clean up child dev servers.",
     },
     {
       name: "Tauri 2",
       group: "Desktop",
-      why: "A shell that spawns the same Node server on open and kills its process tree on close. One codebase, real installers.",
+      why: "WebView2 shell around the Rust backend with no Chromium or Node bundle. One codebase, ~23 MB standalone installer.",
     },
   ],
 }

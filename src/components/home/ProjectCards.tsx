@@ -316,8 +316,8 @@ export function VirtualSpacesCard({ className = "" }: { className?: string }) {
         style={GRID_PATTERN}
         aria-hidden="true"
       />
-      <div className="absolute right-4 top-4 rounded-full border border-amber-300/30 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">
-        In progress
+      <div className="absolute right-4 top-4 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">
+        v0.1.0
       </div>
 
       <div className="relative">
@@ -338,7 +338,7 @@ export function VirtualSpacesCard({ className = "" }: { className?: string }) {
 
       <div className="relative mt-5 flex items-end justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
-          {["3D", "React Three Fiber", "Agents"].map((tag) => (
+          {["3D", "React Three Fiber", "Rust", "Tauri"].map((tag) => (
             <TagPill key={tag} tag={tag} dark />
           ))}
         </div>

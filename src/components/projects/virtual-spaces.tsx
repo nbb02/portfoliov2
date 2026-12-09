@@ -113,7 +113,7 @@ const BRIEF: ProjectBrief = {
     points: [
       "The floor, walls, doors, and walk graph live in one module.",
       "Bridges return derived state, never raw logs or file paths.",
-      "The same bridge code runs in the browser build and the desktop shell.",
+      "One embedded Rust (Axum) backend serves both the desktop app and Vite dev proxy.",
     ],
   },
 }
@@ -131,7 +131,7 @@ const NOTES = [
   },
   {
     label: "Shell",
-    text: "The same bridges run in the browser and desktop builds.",
+    text: "One Rust (Axum) backend serves both the desktop app and Vite dev proxy.",
     icon: FiMonitor,
   },
 ] as const
@@ -216,13 +216,17 @@ export default function VirtualSpaces() {
         "React",
         "React Three Fiber",
         "Three.js",
-        "Vite",
-        "Node.js",
+        "Rust",
         "Tauri",
+        "Vite",
         "Tailwind",
       ]}
       tags={["Local-first", "3D", "Desktop + web", "Agent presence"]}
       links={[
+        {
+          label: "Download v0.1.0",
+          href: "https://github.com/nbb02/virtual-office/releases/tag/v0.1.0",
+        },
         {
           label: "Source on GitHub",
           href: "https://github.com/nbb02/virtual-office",
@@ -231,7 +235,7 @@ export default function VirtualSpaces() {
       meta={[
         { label: "Role", value: "Design, frontend, local backend — solo" },
         { label: "Timeline", value: "2026" },
-        { label: "Status", value: "In progress — Windows + web" },
+        { label: "Status", value: "v0.1.0 — Windows + web" },
       ]}
       afterHero={
         <div ref={tabsRef} className="scroll-mt-24">

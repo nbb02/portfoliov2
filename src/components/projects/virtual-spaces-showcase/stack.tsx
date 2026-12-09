@@ -32,8 +32,8 @@ export function Stack() {
         <Reveal delay={80}>
           <p className="stack-foot">
             react · react-dom · three · @react-three/fiber · @react-three/drei ·
-            lucide-react — plus Tailwind for overlay panels, and Vite, Tauri and
-            ESLint as build tools.
+            lucide-react — plus Tailwind for overlay panels, Axum/rusqlite/sysinfo
+            in Rust, and Vite + Tauri as build tools.
           </p>
         </Reveal>
       </div>

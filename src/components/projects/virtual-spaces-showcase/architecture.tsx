@@ -51,11 +51,11 @@ export function Architecture() {
 
         <Reveal delay={120}>
           <p className="band-note">
-            <b>Both runtimes mount the same five plugins</b> — the Vite dev
-            server in a browser tab, and a Node server inside the desktop shell.
-            They are absent from the production bundle, so a built page simply
-            falls back to the defaults in <b>src/config/defaults.js</b>.{" "}
-            {architecture.note}
+            <b>One Rust backend serves both modes</b> — embedded directly inside
+            the Tauri desktop app (serving <b>dist/</b> and all six{" "}
+            <b>/api/*</b> routes), and proxied by Vite during development. A
+            static build without the server falls back to the defaults in{" "}
+            <b>src/config/defaults.js</b>. {architecture.note}
           </p>
         </Reveal>
       </div>
