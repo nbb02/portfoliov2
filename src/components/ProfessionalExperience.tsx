@@ -1,21 +1,11 @@
 import {
-  Suspense,
   useCallback,
-  useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
-  useState,
   type RefObject,
 } from "react"
-import { Canvas, useFrame } from "@react-three/fiber"
-import { Center, Float, OrbitControls, useGLTF } from "@react-three/drei"
-import * as THREE from "three"
 import { useScrollOffset } from "./hero/useScrollOffset"
-import FallbackEnvironment from "./hero/FallbackEnvironment"
 import type { RoleItem } from "./journeyRoles"
-const sunModelUrl = "/assets/sun/sun/scene.glb"
-const moonModelUrl = "/assets/moon/scene.glb"
 
 export type { RoleItem }
 
@@ -25,12 +15,7 @@ type SkyOrbProps = {
   body: SkyBody
   className: string
   orbRef: RefObject<HTMLDivElement | null>
-  modelUrl: string
   opacity: number
-  /** Mounted: stays true once the sky has been built. */
-  active: boolean
-  /** Drawing: follows the section's visibility, independent of mounting. */
-  drawing: boolean
 }
 
 type SceneStyles = {
@@ -77,7 +62,8 @@ const ROLES: RoleItem[] = [
   },
 ]
 
-const MOTION_START = 0.18
+const MOTION_START = 0.05
+const DUSK_AT = 0.4
 
 function lerp(start: number, end: number, t: number) {
   return Math.round(start + (end - start) * t)
@@ -119,8 +105,8 @@ function arcPercent(start: number, control: number, end: number, t: number) {
 
 function buildSceneStyles(progress: number): SceneStyles {
   const sceneProgress = clamp((progress - MOTION_START) / (1 - MOTION_START))
-  const daylightProgress = clamp(sceneProgress / 0.5)
-  const moonlightProgress = clamp((sceneProgress - 0.5) / 0.5)
+  const daylightProgress = clamp(sceneProgress / DUSK_AT)
+  const moonlightProgress = clamp((sceneProgress - DUSK_AT) / (1 - DUSK_AT))
 
   const warmTop = [255, 245, 205] as const
   const warmBottom = [238, 252, 255] as const
@@ -130,14 +116,18 @@ function buildSceneStyles(progress: number): SceneStyles {
   const nightBottom = [8, 17, 36] as const
 
   const bgTop =
-    sceneProgress <= 0.5
-      ? mixColor(warmTop, duskTop, sceneProgress / 0.5)
-      : mixColor(duskTop, nightTop, (sceneProgress - 0.5) / 0.5)
+    sceneProgress <= DUSK_AT
+      ? mixColor(warmTop, duskTop, sceneProgress / DUSK_AT)
+      : mixColor(duskTop, nightTop, (sceneProgress - DUSK_AT) / (1 - DUSK_AT))
   const bgBottom =
-    sceneProgress <= 0.5
-      ? mixColor(warmBottom, duskBottom, sceneProgress / 0.5)
-      : mixColor(duskBottom, nightBottom, (sceneProgress - 0.5) / 0.5)
-  const textProgress = clamp((sceneProgress - 0.58) / 0.22)
+    sceneProgress <= DUSK_AT
+      ? mixColor(warmBottom, duskBottom, sceneProgress / DUSK_AT)
+      : mixColor(
+          duskBottom,
+          nightBottom,
+          (sceneProgress - DUSK_AT) / (1 - DUSK_AT),
+        )
+  const textProgress = clamp((sceneProgress - 0.36) / 0.2)
   const sunMotion = easeInOutSine(daylightProgress)
   const moonMotion = easeInOutSine(moonlightProgress)
 
@@ -217,83 +207,11 @@ function buildSceneStyles(progress: number): SceneStyles {
     sunTop: arcPercent(13, 7, 18, sunMotion),
     moonTop: arcPercent(16, 8, 17, moonMotion),
     sunOpacity: 1 - moonlightProgress,
-    moonOpacity: sceneProgress > 0.5 ? moonlightProgress : 0,
+    moonOpacity: sceneProgress > DUSK_AT ? moonlightProgress : 0,
   }
 }
 
-function SkyScene({ body, modelUrl }: { body: SkyBody; modelUrl: string }) {
-  const modelRef = useRef<THREE.Group>(null)
-  const gltf = useGLTF(modelUrl)
-  const scale = body === "sun" ? 1.15 : 0.016
-  const tilt = body === "sun" ? 0.22 : -0.18
-
-  const preparedScene = useMemo(() => {
-    const scene = gltf.scene.clone(true)
-
-    scene.traverse((obj) => {
-      const mesh = obj as THREE.Mesh
-      if (!mesh.isMesh) {
-        return
-      }
-
-      const materials = Array.isArray(mesh.material)
-        ? mesh.material
-        : [mesh.material]
-
-      materials.forEach((mat) => {
-        const material = mat as THREE.MeshStandardMaterial
-        if (material.map) {
-          material.map.colorSpace = THREE.SRGBColorSpace
-          material.map.anisotropy = 8
-          material.map.needsUpdate = true
-        }
-
-        material.side = THREE.DoubleSide
-        material.needsUpdate = true
-      })
-    })
-
-    return scene
-  }, [gltf.scene])
-
-  useFrame((state, delta) => {
-    if (!modelRef.current) {
-      return
-    }
-
-    /* Clamped: the loop is stopped between visits, and the first frame back
-       would otherwise carry the whole gap and snap the rotation. */
-    const step = Math.min(delta, 1 / 30)
-
-    modelRef.current.rotation.y += step * (body === "sun" ? 0.45 : 0.28)
-    modelRef.current.rotation.x =
-      Math.sin(state.clock.elapsedTime * 0.7) * 0.08 + tilt
-  })
-
-  return (
-    <Float
-      speed={body === "sun" ? 1.5 : 1.15}
-      rotationIntensity={0.35}
-      floatIntensity={0.9}
-    >
-      <group ref={modelRef} scale={scale}>
-        <Center>
-          <primitive object={preparedScene} dispose={null} />
-        </Center>
-      </group>
-    </Float>
-  )
-}
-
-function SkyOrb({
-  body,
-  className,
-  orbRef,
-  modelUrl,
-  opacity,
-  active,
-  drawing,
-}: SkyOrbProps) {
+function SkyOrb({ body, className, orbRef, opacity }: SkyOrbProps) {
   return (
     <div
       ref={orbRef}
@@ -301,48 +219,24 @@ function SkyOrb({
       style={{ opacity }}
       aria-hidden="true"
     >
-      {active && (
-        <Canvas
-        className="sky-model-canvas"
-        camera={{ position: [0, 0, 9], fov: body === "sun" ? 32 : 30 }}
-        /* A soft, blurred sphere at 168px: 1.5x is indistinguishable from 2x
-           and draws 44% fewer pixels. */
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true }}
-        /*
-         * "never", not "demand": OrbitControls' autoRotate invalidates every
-         * frame, so a demand loop keeps drawing the orb long after the journey
-         * has scrolled away.
-         */
-        frameloop={drawing ? "always" : "never"}
-      >
-        <ambientLight intensity={1.1} />
-        <directionalLight position={[3, 4, 5]} intensity={1.8} />
-        <pointLight
-          position={[-4, -2, 4]}
-          intensity={0.8}
-          color={body === "sun" ? "#ffd166" : "#dbeafe"}
-        />
-
-        <Suspense fallback={null}>
-          <SkyScene body={body} modelUrl={modelUrl} />
-        </Suspense>
-        {/* A painted 64x32 gradient instead of a remote HDRI: the two presets
-            cost 3 MB, two PMREM passes and a material recompile when they land. */}
-        <FallbackEnvironment />
-
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          enableDamping
-          dampingFactor={0.08}
-          minPolarAngle={Math.PI / 3}
-          maxPolarAngle={(Math.PI * 2) / 3}
-          autoRotate={true}
-          autoRotateSpeed={1.5}
-        />
-      </Canvas>
-      )}
+      <div
+        className="absolute inset-[24%] rounded-full"
+        style={
+          body === "sun"
+            ? {
+                background:
+                  "radial-gradient(circle at 35% 35%, #fff7d6 0%, #fcd34d 38%, #f59e0b 78%, #d97706 100%)",
+                boxShadow:
+                  "0 0 36px rgba(251, 191, 36, 0.55), inset -8px -10px 18px rgba(180, 83, 9, 0.35)",
+              }
+            : {
+                background:
+                  "radial-gradient(circle at 30% 30%, #f8fafc 0%, #cbd5e1 48%, #64748b 88%, #334155 100%)",
+                boxShadow:
+                  "0 0 28px rgba(191, 219, 254, 0.35), inset -10px -10px 18px rgba(15, 23, 42, 0.55)",
+              }
+        }
+      />
     </div>
   )
 }
@@ -363,10 +257,6 @@ export default function ProfessionalExperience({
   const sectionPanelRef = useRef<HTMLDivElement>(null)
   const sunRef = useRef<HTMLDivElement>(null)
   const moonRef = useRef<HTMLDivElement>(null)
-  const [showSky, setShowSky] = useState(!atmosphere)
-  /* Once the sky has been built it stays: two contexts are cheaper to keep
-     than to rebuild mid-scroll on the way back up. */
-  const [skyReady, setSkyReady] = useState(!atmosphere)
   const initialScene = buildSceneStyles(0)
 
   /*
@@ -380,50 +270,6 @@ export default function ProfessionalExperience({
     driveRef.current(span > 0 ? clamp(offset / span) : 0)
   }, [])
   const { targetRef } = useScrollOffset<HTMLElement>(handleScroll)
-
-  useEffect(() => {
-    if (!atmosphere) return
-
-    const section = targetRef.current
-    if (!section) return
-
-    const desktopQuery = window.matchMedia("(min-width: 769px)")
-    let inRange = false
-
-    const sync = () => {
-      const active = desktopQuery.matches && inRange
-      setShowSky(active)
-      /* Latch, in the callback rather than an effect: see `useInView`. */
-      if (active) setSkyReady(true)
-
-      if (active) {
-        void useGLTF.preload(sunModelUrl)
-        void useGLTF.preload(moonModelUrl)
-      }
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        inRange = entries.some((entry) => entry.isIntersecting)
-        /*
-         * Keep observing and unmount outside a generous margin: two contexts
-         * are most of the page's WebGL budget. Warm them two and a half screens
-         * out, like the hero, so the parse and shader compile finish while the
-         * visitor is still reading the section above.
-         */
-        sync()
-      },
-      { rootMargin: "120% 0px" },
-    )
-
-    observer.observe(section)
-    desktopQuery.addEventListener("change", sync)
-
-    return () => {
-      observer.disconnect()
-      desktopQuery.removeEventListener("change", sync)
-    }
-  }, [atmosphere, targetRef])
 
   useLayoutEffect(() => {
     const shell = targetRef.current
@@ -667,19 +513,13 @@ export default function ProfessionalExperience({
             body="sun"
             className="sky-body sky-body-shell sky-sun"
             orbRef={sunRef}
-            modelUrl={sunModelUrl}
             opacity={initialScene.sunOpacity}
-            active={skyReady}
-            drawing={showSky}
           />
           <SkyOrb
             body="moon"
             className="sky-body sky-body-shell sky-moon"
             orbRef={moonRef}
-            modelUrl={moonModelUrl}
             opacity={initialScene.moonOpacity}
-            active={skyReady}
-            drawing={showSky}
           />
         </div>
 

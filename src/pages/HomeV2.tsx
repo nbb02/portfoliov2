@@ -1,6 +1,8 @@
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { JOURNEY_ROLES } from "../components/journeyRoles"
+import laptopPosterUrl from "../assets/hero/laptop-poster.webp"
+import rubiksPosterUrl from "../assets/hero/rubiks-poster.webp"
 import HomeNav from "../components/home/HomeNav"
 import GithubScene from "../components/home/GithubScene"
 import SelectedWork from "../components/home/SelectedWork"
@@ -16,6 +18,32 @@ const ProfessionalExperience = lazy(
 )
 
 export default function HomeV2() {
+  const [hero3dActive, setHero3dActive] = useState(false)
+  const [laptopReady, setLaptopReady] = useState(false)
+  const [rubiksReady, setRubiksReady] = useState(false)
+
+  useEffect(() => {
+    if (hero3dActive) return
+    let idle = 0
+    const timer = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => setHero3dActive(true), {
+          timeout: 1800,
+        })
+      } else {
+        setHero3dActive(true)
+      }
+    }, 350)
+    return () => {
+      window.clearTimeout(timer)
+      if (idle) window.cancelIdleCallback(idle)
+    }
+  }, [hero3dActive])
+
+  const activateHero3d = () => {
+    if (!hero3dActive) setHero3dActive(true)
+  }
+
   return (
     <div className="min-h-screen bg-[#F4F0E8] text-[#11161D] antialiased">
       <HomeNav />
@@ -102,7 +130,13 @@ export default function HomeV2() {
               </div>
             </div>
 
-            <div className="relative pb-6">
+            <div
+              className="relative pb-6"
+              onPointerEnter={activateHero3d}
+              onPointerDown={activateHero3d}
+              onTouchStart={activateHero3d}
+              onFocus={activateHero3d}
+            >
               <div className="relative h-[420px] overflow-hidden rounded-[30px] bg-[#0D1117] shadow-[0_30px_80px_rgba(15,23,42,0.24)] sm:h-[540px]">
                 <div
                   className="pointer-events-none absolute inset-0"
@@ -156,26 +190,39 @@ export default function HomeV2() {
                     }}
                   />
                 </div>
-                <Suspense
-                  fallback={
-                    <div
-                      className="h-full w-full bg-[#0D1117]"
-                      aria-hidden="true"
-                    />
-                  }
-                >
-                  <Laptop />
-                </Suspense>
+                {!laptopReady && (
+                  <img
+                    src={laptopPosterUrl}
+                    alt=""
+                    fetchPriority="high"
+                    className="pointer-events-none relative z-[1] h-full w-full object-contain"
+                  />
+                )}
+                {hero3dActive && (
+                  <div className="absolute inset-0 z-[2]">
+                    <Suspense fallback={null}>
+                      <Laptop onReady={setLaptopReady} />
+                    </Suspense>
+                  </div>
+                )}
               </div>
 
-              <div className="absolute -bottom-8 -left-2 h-[170px] w-[170px] sm:-left-8 sm:h-[215px] sm:w-[215px]">
-                <Suspense
-                  fallback={
-                    <div className="h-full w-full" aria-hidden="true" />
-                  }
-                >
-                  <Rubiks />
-                </Suspense>
+              <div className="absolute -bottom-8 -left-2 z-10 h-[170px] w-[170px] sm:-left-8 sm:h-[215px] sm:w-[215px]">
+                {!rubiksReady && (
+                  <img
+                    src={rubiksPosterUrl}
+                    alt=""
+                    fetchPriority="high"
+                    className="pointer-events-none h-full w-full object-contain"
+                  />
+                )}
+                {hero3dActive && (
+                  <div className="absolute inset-0">
+                    <Suspense fallback={null}>
+                      <Rubiks onReady={setRubiksReady} />
+                    </Suspense>
+                  </div>
+                )}
               </div>
 
               <div className="absolute -right-2 top-5 hidden rounded-full border border-slate-300 bg-white/90 px-4 py-2 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur sm:block">

@@ -336,7 +336,24 @@ function Model({
   )
 }
 
-export default function Laptop() {
+function ReadySignal({ onReady }: { onReady?: (ready: boolean) => void }) {
+  const fired = useRef(false)
+  useEffect(() => {
+    fired.current = false
+  }, [])
+  useFrame(() => {
+    if (fired.current) return
+    fired.current = true
+    onReady?.(true)
+  })
+  return null
+}
+
+export default function Laptop({
+  onReady,
+}: {
+  onReady?: (ready: boolean) => void
+}) {
   const navigate = useNavigate()
   const navigateToDesktop = () => navigate("/desktop")
   /*
@@ -354,8 +371,8 @@ export default function Laptop() {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const inView = useInView(wrapperRef, "50% 0px")
-  /* Built once, then kept: a context is rebuilt far more often by unmounting
-     than it is ever worth in saved memory. Drawing is still gated by `inView`. */
+  /* Built once, then kept: with Sun/Moon now CSS-only, total WebGL contexts
+     stay at 3 so scrolling back up never remounts or recompiles shaders. */
   const near = useInView(wrapperRef, "250% 0px", true)
   const cachedScreen = useMemo(() => {
     const canvas =
@@ -409,6 +426,7 @@ export default function Laptop() {
                 onScreenClick={desktop ? navigateToDesktop : undefined}
               />
             </group>
+            <ReadySignal onReady={onReady} />
           </Suspense>
           <FallbackEnvironment />
           <ContactShadows

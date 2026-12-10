@@ -159,7 +159,7 @@ export default function GithubScene() {
      */
     const view = new IntersectionObserver(
       (entries) => setPanelNear(Boolean(entries[0]?.isIntersecting)),
-      { rootMargin: "150% 0px" },
+      { rootMargin: "85% 0px" },
     )
     view.observe(element)
 
@@ -464,7 +464,7 @@ function Dolly({
    * a full-viewport context, re-uploading the model and rasterising the panel
    * again the next time it comes into range.
    */
-  const mounted = useInView(targetRef, "250% 0px", true)
+  const mounted = useInView(targetRef, "85% 0px", true)
   /* Drawing follows actual visibility, so a warm canvas that is still above the
      pin does not compete with the hero for the frame. */
   const visible = useInView(targetRef, "0px 0px")

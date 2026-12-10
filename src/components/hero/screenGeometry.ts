@@ -19,7 +19,7 @@ export const PHONE_SCREEN_ASPECT = 390 / 844
  * Three renderers' worth of fill at 3× bought nothing visible over 2× — the
  * screen is a plane — and cost a third of the frame budget on a retina display.
  */
-export const SCREEN_MIN_DPR = 2
+export const SCREEN_MIN_DPR = 1.5
 export const SCREEN_MAX_DPR = 2
 
 /**

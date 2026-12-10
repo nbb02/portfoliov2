@@ -1,4 +1,4 @@
-import { Suspense, useRef } from "react"
+import { Suspense, useEffect, useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { OrbitControls, useGLTF, Float } from "@react-three/drei"
 import type { GLTF } from "three-stdlib"
@@ -7,10 +7,26 @@ import { useInView } from "./useInView"
 import FallbackEnvironment from "./hero/FallbackEnvironment"
 const modelUrl = "/assets/rubiks_cube/rubiks_cube/rubiks_cube.glb"
 
-export default function Rubiks() {
+function ReadySignal({ onReady }: { onReady?: (ready: boolean) => void }) {
+  const fired = useRef(false)
+  useEffect(() => {
+    fired.current = false
+  }, [])
+  useFrame(() => {
+    if (fired.current) return
+    fired.current = true
+    onReady?.(true)
+  })
+  return null
+}
+
+export default function Rubiks({
+  onReady,
+}: {
+  onReady?: (ready: boolean) => void
+}) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const inView = useInView(wrapperRef, "50% 0px")
-  /* Mounted once and kept: see the `latch` argument on `useInView`. */
   const near = useInView(wrapperRef, "250% 0px", true)
 
   function RubiksModel() {
@@ -41,14 +57,16 @@ export default function Rubiks() {
           gl={{ alpha: true, antialias: true }}
           frameloop={inView ? "always" : "never"}
         >
-        <hemisphereLight args={[0xffffff, 0x444444, 0.45]} />
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[5, 5, 5]} intensity={0.9} />
+        <hemisphereLight args={[0xffffff, 0x64748b, 0.85]} />
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[5, 8, 6]} intensity={1.5} />
+        <directionalLight position={[-5, -2, 4]} intensity={0.6} />
 
         <Suspense fallback={null}>
           <Float speed={1.05} rotationIntensity={0.4} floatIntensity={0.8}>
             <RubiksModel />
           </Float>
+          <ReadySignal onReady={onReady} />
         </Suspense>
         <FallbackEnvironment />
 

@@ -1,16 +1,15 @@
 import * as THREE from "three"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import {
-  Environment,
   useGLTF,
   useTexture,
   ContactShadows,
 } from "@react-three/drei"
-import { Suspense, useEffect, useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import type { RefObject } from "react"
 import type { GLTF } from "three-stdlib"
 import laptopModelUrl from "../../assets/laptop/mac-draco.glb"
-import laptopScreenImage from "../../assets/hero/screen-panel.webp"
+import laptopScreenImage from "../../assets/hero/screen-dolly-fallback.webp"
 import { clamp01, easeInOutCubic, lerp } from "./easing"
 import { SCREEN_MAX_DPR, SCREEN_MIN_DPR } from "./screenGeometry"
 import { phoneDollyProgress, phoneHeroScale } from "./phoneTimeline"
@@ -116,14 +115,14 @@ function Model({
       return
     }
 
-    /* Until the capture lands, the shipping screenshot keeps the screen lit. */
+    /* Until the capture lands, the 16:10 fallback keeps the screen lit. */
     const texture = fallbackScreen.clone()
     texture.flipY = false
     texture.colorSpace = THREE.SRGBColorSpace
     texture.wrapS = THREE.ClampToEdgeWrapping
     texture.wrapT = THREE.ClampToEdgeWrapping
-    texture.generateMipmaps = false
-    texture.minFilter = THREE.LinearFilter
+    texture.generateMipmaps = true
+    texture.minFilter = THREE.LinearMipmapNearestFilter
     texture.magFilter = THREE.LinearFilter
     texture.anisotropy = Math.min(16, maxAnisotropy)
     texture.repeat.set(1, 1)
@@ -489,8 +488,9 @@ export default function LaptopScroll({
        * from one frame, which pays for the extra fill.
        */
       dpr={[SCREEN_MIN_DPR, SCREEN_MAX_DPR]}
-      frameloop={render ? "always" : "demand"}
+      frameloop={render ? "always" : "never"}
     >
+      <ambientLight intensity={0.35} />
       <pointLight position={[10, 10, 10]} intensity={1.5} />
       <ContactShadows
         position={[0, -4.5, 0]}
@@ -518,15 +518,7 @@ export default function LaptopScroll({
           <Model progressRef={progressRef} screenRef={screenRef} screen={screen} />
         </group>
       )}
-      {/*
-       * The environment is a remote HDRI; suspending it with the model would
-       * hold the whole scene back until that download finishes. The fallback
-       * keeps metal from reading as black in the meantime.
-       */}
       <FallbackEnvironment />
-      <Suspense fallback={null}>
-        <Environment preset="city" />
-      </Suspense>
     </Canvas>
   )
 }
