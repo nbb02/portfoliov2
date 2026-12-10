@@ -5,6 +5,7 @@ import { useGLTF, useTexture, RoundedBox } from "@react-three/drei"
 import * as THREE from "three"
 import phoneModelUrl from "../../assets/phone/phone.glb"
 import phoneBackImage from "../../assets/phone/back.png"
+import phoneScreenFallback from "../../assets/hero/screen-phone-fallback.webp"
 import { clamp01 } from "./easing"
 import { phoneFront } from "./phoneTimeline"
 
@@ -183,6 +184,7 @@ export default function PhoneModel({
 
   const { scene, nodes, materials } = useGLTF(phoneModelUrl)
   const backImage = useTexture(phoneBackImage)
+  const fallbackScreen = useTexture(phoneScreenFallback)
   const screenMesh = nodes.screen as THREE.Mesh | undefined
   const backMesh = nodes["back-panel"] as THREE.Mesh | undefined
 
@@ -298,11 +300,24 @@ export default function PhoneModel({
   useEffect(() => {
     if (!screenMesh) return
 
+    let fallbackTexture: THREE.Texture | null = null
+    if (!screen) {
+      fallbackTexture = fallbackScreen.clone()
+      fallbackTexture.flipY = false
+      fallbackTexture.colorSpace = THREE.SRGBColorSpace
+      fallbackTexture.wrapS = THREE.ClampToEdgeWrapping
+      fallbackTexture.wrapT = THREE.ClampToEdgeWrapping
+      fallbackTexture.generateMipmaps = true
+      fallbackTexture.minFilter = THREE.LinearMipmapNearestFilter
+      fallbackTexture.magFilter = THREE.LinearFilter
+      fallbackTexture.needsUpdate = true
+    }
+
     /* The live panel replaces whatever the model shipped with, so the screen
        always shows the page rather than a baked image of it. */
     const material = new THREE.MeshBasicMaterial({
-      map: screen ?? null,
-      color: screen ? "#ffffff" : "#05070A",
+      map: screen ?? fallbackTexture,
+      color: "#ffffff",
       toneMapped: false,
     })
     // three.js objects are mutable by design; a hook result being one is fine.
@@ -311,8 +326,9 @@ export default function PhoneModel({
 
     return () => {
       material.dispose()
+      fallbackTexture?.dispose()
     }
-  }, [screenMesh, screen])
+  }, [fallbackScreen, screenMesh, screen])
 
   useEffect(() => {
     /* The approved back already carries the camera, so every lens in the model

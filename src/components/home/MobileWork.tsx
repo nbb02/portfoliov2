@@ -175,9 +175,9 @@ function Tile({ project, compact }: { project: Project; compact?: boolean }) {
       to={project.to}
       className={`group relative flex flex-col justify-end overflow-hidden rounded-xl bg-[#11161D] ${
         project.wide
-          ? "col-span-2 aspect-[4/3.1] p-2.5"
+          ? "col-span-2 aspect-[16/9] p-2.5"
           : compact
-            ? "aspect-square p-2"
+            ? "aspect-[4/3] p-2.5"
             : "aspect-[4/3.1] p-2.5"
       }`}
     >
@@ -187,7 +187,11 @@ function Tile({ project, compact }: { project: Project; compact?: boolean }) {
           alt=""
           loading="lazy"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-60"
+          className={
+            project.wide
+              ? "absolute inset-x-3 top-3 w-[calc(100%-1.5rem)] object-contain opacity-85"
+              : "absolute inset-0 h-full w-full object-cover object-top opacity-60"
+          }
         />
       ) : (
         <>
