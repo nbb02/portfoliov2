@@ -147,7 +147,7 @@ const NOTES = [
   },
   {
     label: "Desktop",
-    text: "The same static bundle runs in Tauri.",
+    text: "The same static bundle ships as a standalone Windows .exe.",
     icon: FiMonitor,
   },
 ] as const
@@ -231,7 +231,7 @@ export default function PrintSet() {
       stack={[
         "React",
         "TypeScript",
-        "Tauri",
+        "Node SEA",
         "Zustand",
         "pdf-lib",
         "Vite",

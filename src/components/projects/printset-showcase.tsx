@@ -182,8 +182,9 @@ export default function PrintSetShowcase() {
                     Why a desktop app?
                   </h3>
                   <p className="mt-3 max-w-[40ch] text-[13px] leading-relaxed text-[var(--muted)]">
-                    It is the same TypeScript bundle in a Tauri window. That window
-                    is the whole point: double-click, and it is there.
+                    It is the same static bundle packaged into a standalone
+                    Windows executable. That window is the whole point:
+                    double-click, and it is there.
                   </p>
                 </div>
                 <div className="sm:col-span-7">
@@ -202,8 +203,8 @@ export default function PrintSetShowcase() {
                         "The binary is compiled once; you just run it.",
                       ],
                       [
-                        "No browser tab",
-                        "Its own window and icon. WebView2 is the only runtime, and Windows already has it.",
+                        "No browser tabs",
+                        "Opens in its own app window and closes cleanly when you exit.",
                       ],
                     ].map(([title, body]) => (
                       <li key={title}>
