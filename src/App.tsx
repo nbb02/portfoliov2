@@ -8,6 +8,7 @@ const Profile = lazy(() => import("./pages/Profile"))
 const Desktop = lazy(() => import("./pages/Desktop"))
 const Projects = lazy(() => import("./pages/Projects"))
 const Overview = lazy(() => import("./pages/Overview"))
+const Stack = lazy(() => import("./pages/Stack"))
 const References = lazy(() => import("./pages/References"))
 const NotFound = lazy(() => import("./pages/NotFound"))
 const ViTech = lazy(() => import("./components/desktop/vitech"))
@@ -76,6 +77,7 @@ export default function App() {
               element={<LoadBalancerMonitoring />}
             />
           </Route>
+          <Route path="/stack" element={<Stack />} />
           <Route path="/references" element={<References />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

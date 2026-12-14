@@ -25,7 +25,7 @@ export default function SelectedWork() {
   return (
     <section
       ref={sectionRef}
-      className="mx-auto max-w-[1240px] px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-20"
+      className="mx-auto max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-10"
     >
       <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-300 pb-6 sm:flex-row sm:items-end">
         <div>
