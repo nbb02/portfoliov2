@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import HomeNav from "../components/home/HomeNav"
 import { PROJECT_NAV, PROJECT_NAV_GROUPS } from "../components/projects/projectNav"
@@ -37,6 +37,10 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
   const navigate = useNavigate()
   const [switcherOpen, setSwitcherOpen] = useState(false)
   const [filter, setFilter] = useState("")
+  const switcherId = useId()
+  const navRef = useRef<HTMLElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const filterRef = useRef<HTMLInputElement>(null)
   const activeIndex = Math.max(
     0,
     PROJECT_NAV.findIndex((item) => item.to === pathname),
@@ -44,8 +48,33 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
   const activeProject = PROJECT_NAV[activeIndex]
   const query = filter.trim().toLowerCase()
 
+  useEffect(() => {
+    if (!switcherOpen) return
+    filterRef.current?.focus()
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      event.preventDefault()
+      setSwitcherOpen(false)
+      triggerRef.current?.focus()
+    }
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
+        setSwitcherOpen(false)
+      }
+    }
+
+    document.addEventListener("keydown", closeOnEscape)
+    document.addEventListener("pointerdown", closeOnOutsidePointer)
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape)
+      document.removeEventListener("pointerdown", closeOnOutsidePointer)
+    }
+  }, [switcherOpen])
+
   return (
     <nav
+      ref={navRef}
       aria-label="Project navigation"
       className="border-b border-slate-300 pb-4"
     >
@@ -61,9 +90,13 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
             /
           </span>
           <button
+            ref={triggerRef}
             type="button"
+            aria-expanded={switcherOpen}
+            aria-haspopup="dialog"
+            aria-controls={switcherId}
             onClick={() => setSwitcherOpen((open) => !open)}
-            className="flex min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[#11161D] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+            className="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[#11161D] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             <span className="truncate">{activeProject.label}</span>
             <span aria-hidden="true" className="shrink-0 text-slate-300">
@@ -74,6 +107,7 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
+            aria-label="Previous project"
             onClick={() =>
               navigate(
                 PROJECT_NAV[
@@ -81,24 +115,30 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
                 ].to,
               )
             }
-            className="whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
+            className="min-h-11 whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
           >
             ← Prev
           </button>
           <button
             type="button"
+            aria-label="Next project"
             onClick={() =>
               navigate(PROJECT_NAV[(activeIndex + 1) % PROJECT_NAV.length].to)
             }
-            className="whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
+            className="min-h-11 whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
           >
             Next →
           </button>
         </div>
       </div>
 
-      {switcherOpen && (
-        <div className="mt-4 space-y-3 rounded-2xl border border-slate-300 bg-white/90 p-4 shadow-lg">
+      <div
+        id={switcherId}
+        role="dialog"
+        aria-label="Choose a project"
+        hidden={!switcherOpen}
+        className="mt-4 space-y-3 rounded-2xl border border-slate-300 bg-white/90 p-4 shadow-lg"
+      >
           <div className="flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-center sm:justify-between">
             <NavLink
               to="/projects"
@@ -108,12 +148,13 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
               Overview — Visual index of all 11 projects →
             </NavLink>
             <input
+              ref={filterRef}
               type="search"
               aria-label="Filter projects by name or tag"
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
               placeholder="Filter projects..."
-              className="w-full rounded-full border border-slate-300 bg-[#F4F0E8]/60 px-3 py-1.5 text-sm text-[#11161D] placeholder:text-slate-400 focus:border-teal-700 focus:outline-none sm:w-56"
+              className="w-full rounded-full border border-slate-300 bg-[#F4F0E8]/60 px-3 py-1.5 text-sm text-[#11161D] placeholder:text-slate-400 focus:border-teal-700 sm:w-56"
             />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -178,8 +219,7 @@ function ProjectNavBar({ pathname }: { pathname: string }) {
               </p>
             )}
           </div>
-        </div>
-      )}
+      </div>
     </nav>
   )
 }
