@@ -109,8 +109,8 @@ const SIDE_BUILDS: Project[] = [
     to: "/projects/printset",
     eyebrow: "Print layout tool · 2026",
     body: "",
-    tags: ["Local-first"],
-    image: "/assets/projects/printset/editor-grid.webp",
+    tags: ["Print + straighten"],
+    image: "/assets/projects/printset/document-straightening.webp",
   },
   {
     id: "huntxp",

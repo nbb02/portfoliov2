@@ -376,14 +376,14 @@ export function PrintSetCard({ className = "" }: { className?: string }) {
           PrintSet
         </h2>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
-          Image print layouts at real paper sizes, with exact inch positions and
-          a PDF that measures what it says.
+          Print-ready layouts at real paper sizes, with exact inch positions
+          and automatic document perspective correction.
         </p>
       </div>
 
       <div className="relative mt-5 flex items-end justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
-          {["Desktop + web", "Local-first", "Exact-size PDF"].map((tag) => (
+          {["Desktop + web", "Document straightening", "Exact-size PDF"].map((tag) => (
             <TagPill key={tag} tag={tag} dark />
           ))}
         </div>

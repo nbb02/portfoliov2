@@ -16,6 +16,7 @@ const SHOTS: Record<string, string[]> = {
     "/assets/projects/vitech/reports.webp",
   ],
   printset: [
+    "/assets/projects/printset/document-straightening.webp",
     "/assets/projects/printset/editor-grid.webp",
     "/assets/projects/printset/sheet-collage.webp",
     "/assets/projects/printset/ai-live.webp",

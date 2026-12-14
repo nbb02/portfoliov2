@@ -131,6 +131,37 @@ export default function PrintSetShowcase() {
           </div>
         </section>
 
+        <section className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-28 sm:px-8">
+          <div className="grid gap-10 border-t border-[var(--line)] pt-10 sm:grid-cols-12 sm:items-center">
+            <div className="sm:col-span-5">
+              <p className="site-eyebrow">03 · Document correction</p>
+              <h2 className="site-display mt-4 text-[34px] sm:text-[46px]">
+                Straighten the page, not by eye.
+              </h2>
+              <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-[var(--muted)]">
+                Auto-straighten detects the document&apos;s four corners. Drag
+                any handle to refine the outline, then apply a perspective warp
+                that replaces the placed photo with a straightened image.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-[13px] leading-relaxed text-[var(--muted)]">
+                The example uses synthetic artwork. If no border is found,
+                PrintSet offers a starter outline you can adjust yourself.
+              </p>
+            </div>
+            <div className="sm:col-span-7">
+              <div className="site-crop">
+                <img
+                  className="site-shot"
+                  src="/assets/projects/printset/document-straightening.webp"
+                  alt="Crop modal with detected corners around a synthetic document, ready for manual adjustment and perspective straightening"
+                  width={1440}
+                  height={900}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section
           id="why"
           className="mx-auto mt-20 max-w-[1240px] scroll-mt-24 px-5 sm:mt-28 sm:px-8"
@@ -232,7 +263,7 @@ export default function PrintSetShowcase() {
         >
           <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[var(--line)] pt-10">
             <div>
-              <p className="site-eyebrow">03 · Output</p>
+              <p className="site-eyebrow">04 · Output</p>
               <h2 className="site-display mt-4 text-[34px] sm:text-[52px]">
                 Made for the things you actually print.
               </h2>
@@ -273,7 +304,7 @@ export default function PrintSetShowcase() {
             <div className="grid gap-10 sm:grid-cols-12">
               <div className="sm:col-span-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8b9099]">
-                  04 · Live editing
+                  05 · Live editing
                 </p>
                 <h2 className="site-display mt-5 text-[36px] sm:text-[52px]">
                   The agent edits.

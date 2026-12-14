@@ -91,9 +91,32 @@ const SHOWCASE: ShowcaseTab[] = [
     ],
   },
   {
+    id: "straightening",
+    label: "Straightening",
+    kicker: "04 · Document correction",
+    headline: "Square the page before it hits the sheet.",
+    body: "Auto-straighten finds a document's four corners in a photo. Adjust the detected outline by hand, then perspective-correct it into a new image in the layout.",
+    bullets: [
+      "Detects a document quadrilateral from image edges.",
+      "Drag any corner to correct the outline before applying.",
+      "Re-detect or cancel without changing the original placement.",
+      "Perspective warp creates a straightened PNG that replaces the placed image.",
+    ],
+    caption:
+      "Synthetic sample document. The four handles mark the detected page corners before correction.",
+    images: [
+      {
+        src: "/assets/projects/printset/document-straightening.webp",
+        alt: "PrintSet crop modal outlining a synthetic sample document with four draggable perspective-correction corners",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
     id: "ai",
     label: "AI bridge",
-    kicker: "04 · Optional",
+    kicker: "05 · Optional",
     headline: "The agent edits. You stay in charge.",
     body: "Switch on AI in the header and an MCP client can build or adjust the open layout while you watch. The app keeps the document; the model never works on a hidden copy.",
     bullets: [
@@ -120,7 +143,7 @@ const BRIEF: ProjectBrief = {
     title: "The last step before the printer.",
     points: [
       "Layouts: single photo, slot templates, paginated grids, and free boxes.",
-      "Precision: positions in inches, inline crop, and five fit rules.",
+      "Precision: positions in inches, inline crop, document straightening, and five fit rules.",
       "Output: exact-size PDF plus a 1:1 print stylesheet.",
     ],
   },
@@ -129,7 +152,7 @@ const BRIEF: ProjectBrief = {
     points: [
       "Positions are stored in inches, so zoom and device pixel ratio cannot change the sheet.",
       "Screen, print, and PDF read the same placed boxes, so the output matches the editor.",
-      "Rotation, crop, fit and pan always run in the same order, so repeated edits do not drift.",
+      "Detect and adjust document corners before perspective straightening; rotation, crop, fit, and pan use a stable order, so edits do not drift.",
     ],
   },
 }
@@ -218,7 +241,7 @@ export default function PrintSet() {
     <ProjectOverview
       kicker="Print layout tool · 2026"
       title="PrintSet"
-      intro="Image print layouts at real paper sizes. Drop photos, place them at exact inch positions, then print or export a PDF that measures what it says. One codebase ships as a Windows desktop app and a static web build."
+      intro="Image print layouts at real paper sizes. Crop and perspective-straighten document photos, arrange images at exact inch positions, then print or export a PDF that measures what it says. One codebase ships as a Windows desktop app and a static web build."
       iconNode={
         <img
           src="/assets/projects/printset/icon.webp"
@@ -243,6 +266,7 @@ export default function PrintSet() {
         "Desktop + web",
         "Local-first",
         "Exact-size PDF",
+        "Document straightening",
         "MCP bridge",
       ]}
       links={[
@@ -269,7 +293,7 @@ export default function PrintSet() {
         isShowcase ? undefined : (
           <ProjectShowcase
             title="Inside the app"
-            intro="A short tour of the editor, the precision controls, the sheets it produces, and the optional AI bridge."
+            intro="A short tour of the editor, document straightening, precision controls, print outputs, and the optional AI bridge."
             tabs={SHOWCASE}
             moreHref="/projects/printset?view=showcase"
             moreLabel="Open the full showcase"
