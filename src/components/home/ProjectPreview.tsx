@@ -32,13 +32,15 @@ const SHOTS: Record<string, string[]> = {
     "/assets/projects/finance/investments.webp",
   ],
   virtualSpaces: [
-    "/assets/projects/virtual-office/day.webp",
-    "/assets/projects/virtual-office/night.webp",
-    "/assets/projects/virtual-office/tools-wing.webp",
+    "/assets/projects/virtual-office/day-showcase.webp",
+    "/assets/projects/virtual-office/night-showcase.webp",
+    "/assets/projects/virtual-office/tools-wing-showcase.webp",
+    "/assets/projects/virtual-office/farm-showcase.webp",
+    "/assets/projects/virtual-office/clean-showcase.webp",
   ],
   stackmap: [
-    "/assets/projects/stackmap/system-map.png",
-    "/assets/projects/stackmap/credential-impact.png",
+    "/assets/projects/stackmap/system-map-closeup.png",
+    "/assets/projects/stackmap/credential-impact-closeup.png",
   ],
 }
 

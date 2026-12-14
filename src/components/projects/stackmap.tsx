@@ -36,10 +36,10 @@ const SHOWCASE: ShowcaseTab[] = [
     caption: "Synthetic Demo SaaS workspace showing project and cloud relationships.",
     images: [
       {
-        src: "/assets/projects/stackmap/system-map.png",
+        src: "/assets/projects/stackmap/system-map-closeup.png",
         alt: "StackMap synthetic system map showing sample apps connected to cloud infrastructure",
-        width: 1440,
-        height: 900,
+        width: 2090,
+        height: 1230,
       },
     ],
   },
@@ -57,10 +57,10 @@ const SHOWCASE: ShowcaseTab[] = [
     caption: "Synthetic credential labels and example access metadata only.",
     images: [
       {
-        src: "/assets/projects/stackmap/credential-impact.png",
+        src: "/assets/projects/stackmap/credential-impact-closeup.png",
         alt: "StackMap sample credential view with a selected key and connected consumers",
-        width: 1440,
-        height: 900,
+        width: 1550,
+        height: 790,
       },
     ],
   },
@@ -78,10 +78,10 @@ const SHOWCASE: ShowcaseTab[] = [
     caption: "Standalone publishing and MCP editing are local workflows; no public demo is linked.",
     images: [
       {
-        src: "/assets/projects/stackmap/system-map.png",
+        src: "/assets/projects/stackmap/system-map-closeup.png",
         alt: "Synthetic StackMap workspace used to illustrate portable map workflows",
-        width: 1440,
-        height: 900,
+        width: 2090,
+        height: 1230,
       },
     ],
   },
@@ -120,10 +120,10 @@ export default function StackMap() {
       ]}
       brief={BRIEF}
       preview={{
-        src: "/assets/projects/stackmap/system-map.png",
+        src: "/assets/projects/stackmap/system-map-closeup.png",
         alt: "Synthetic StackMap system map preview",
-        width: 1440,
-        height: 900,
+        width: 2090,
+        height: 1230,
       }}
       showcase={
         <ProjectShowcase

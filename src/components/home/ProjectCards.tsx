@@ -331,8 +331,8 @@ export function VirtualSpacesCard({ className = "" }: { className?: string }) {
           Virtual Spaces
         </h2>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
-          A local 3D office where coding agents claim desks and a bay lights up
-          while a tool works. Office, Tools Wing and farm in one scene.
+          A local 3D office where agents claim desks, tools show live status,
+          and contextual chatter brings the scene to life.
         </p>
       </div>
 

@@ -24,7 +24,7 @@ export const project = {
   label: "Case study · local-first developer tool",
   title: "A 3D office that shows what your coding agents are doing.",
   titleParts: ["A 3D office that shows what your ", "coding agents", " are doing."],
-  lede: "Virtual Spaces reads the logs, databases and process table that local agent tools leave behind, then turns them into a place you can watch. Agents claim desks, quiet tools sleep in recharge pods, dev servers start from inside the scene. Nothing leaves the machine.",
+  lede: "Virtual Spaces reads the logs, databases and process table that local agent tools leave behind, then turns them into a place you can watch. Agents claim desks, quiet tools sleep in recharge pods, dev servers start from inside the scene, and characters trade short, activity-aware lines. Nothing leaves the machine.",
   meta: [
     { label: "Role", value: "Design, frontend, local backend — solo" },
     {
@@ -37,7 +37,10 @@ export const project = {
 }
 
 export const hero = {
-  shots: { day: image("day.webp"), clean: image("clean.webp") },
+  shots: {
+    day: image("day-showcase.webp"),
+    clean: image("clean-showcase.webp"),
+  },
   caption:
     "Office, day. Every character on the floor is an agent OpenCode reported in the last 24 hours.",
   cleanCaption:
@@ -77,12 +80,12 @@ export const scenes: Scene[] = [
     facts: [
       ["Rooms", "9"],
       ["Claimable seats", "17"],
-      ["Walk nodes", "60"],
+      ["Walk nodes", "57"],
     ],
     modes: [
-      { id: "day", label: "Day", src: image("day.webp") },
-      { id: "night", label: "Night", src: image("night.webp") },
-      { id: "clean", label: "Clean", src: image("clean.webp") },
+      { id: "day", label: "Day", src: image("day-showcase.webp") },
+      { id: "night", label: "Night", src: image("night-showcase.webp") },
+      { id: "clean", label: "Clean", src: image("clean-showcase.webp") },
     ],
     hotspots: [
       {
@@ -123,13 +126,15 @@ export const scenes: Scene[] = [
     index: "02",
     kicker: "Live status",
     title: "One bay per tool, lit only when it works",
-    body: "Bays come from config, so the default trio is hand-placed and a fourth tool simply gets a fourth bay. The medallion is the status; the operator is the presence.",
+    body: "Bays come from config, so the default trio is hand-placed and a fourth tool simply gets a fourth bay. The medallion is the status; the operator is the presence and occasional voice.",
     facts: [
       ["Bays", "1 per tool"],
       ["Statuses", "7"],
       ["Poll", "2 s"],
     ],
-    modes: [{ id: "day", label: "Day", src: image("tools-wing.webp") }],
+    modes: [
+      { id: "day", label: "Day", src: image("tools-wing-showcase.webp") },
+    ],
     hotspots: [
       {
         x: 13,
@@ -175,7 +180,7 @@ export const scenes: Scene[] = [
       ["Props", "Merged meshes"],
       ["Router", "Shared"],
     ],
-    modes: [{ id: "day", label: "Day", src: image("farm.webp") }],
+    modes: [{ id: "day", label: "Day", src: image("farm-showcase.webp") }],
     hotspots: [
       {
         x: 30,
@@ -296,7 +301,7 @@ export const stack = {
 
 export const notes = {
   label: "05 — Worth knowing",
-  title: "Three things that make it feel alive.",
+  title: "Four things that make it feel alive.",
   body: "The plain-English version of what was actually difficult, without a diagram.",
   items: [
     {
@@ -313,6 +318,11 @@ export const notes = {
       index: "03",
       title: "Idle really means idle",
       body: "Status refreshes every two seconds, and only while the tab is open. Close it and nothing keeps reading your machine.",
+    },
+    {
+      index: "04",
+      title: "Chatter, on a budget",
+      body: "Characters choose short lines for what they are doing, with at most two bubbles at once. C silences the room for the session; reaction images are skipped when reduced motion is requested.",
     },
   ],
 }

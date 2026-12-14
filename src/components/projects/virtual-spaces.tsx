@@ -22,7 +22,7 @@ const SHOWCASE: ShowcaseTab[] = [
       "Office at day. Every character on the floor is an agent reported in the last 24 hours.",
     images: [
       {
-        src: "/assets/projects/virtual-office/day.webp",
+        src: "/assets/projects/virtual-office/day-showcase.webp",
         alt: "The Virtual Spaces office at day, with claimed desks, a break room, a lounge and a terrace tennis court",
         width: 2400,
         height: 1500,
@@ -45,7 +45,7 @@ const SHOWCASE: ShowcaseTab[] = [
       "OpenCode is running, Codex is closed. Both facts come from the process table, not from old logs.",
     images: [
       {
-        src: "/assets/projects/virtual-office/tools-wing.webp",
+        src: "/assets/projects/virtual-office/tools-wing-showcase.webp",
         alt: "The Tools Wing with an OpenCode bay running, a closed Codex bay and idle tools in recharge pods",
         width: 2400,
         height: 1500,
@@ -67,7 +67,7 @@ const SHOWCASE: ShowcaseTab[] = [
     caption: "A second world for the cost of one data file.",
     images: [
       {
-        src: "/assets/projects/virtual-office/farm.webp",
+        src: "/assets/projects/virtual-office/farm-showcase.webp",
         alt: "The Virtual Spaces farm with a windmill, solar array, crop beds, pigs and hens",
         width: 2400,
         height: 1500,
@@ -84,13 +84,13 @@ const SHOWCASE: ShowcaseTab[] = [
       "A night palette with starlight, floor lamps and glowing monitors.",
       "Clean view hides every overlay so the scene can be captured on its own.",
       "Free-fly and scene keys never ask for a pointer lock.",
-      "Every screenshot in this showcase was taken with the clean view.",
+      "The activity panel keeps a text view of the same local state the room shows.",
     ],
     caption:
-      "Office at night. The clean, HUD-free view is in the gallery and the full showcase.",
+      "Office at night, with the same floorplan and a quieter palette.",
     images: [
       {
-        src: "/assets/projects/virtual-office/night.webp",
+        src: "/assets/projects/virtual-office/night-showcase.webp",
         alt: "The Virtual Spaces office at night with lit monitors, floor lamps and a starfield",
         width: 2400,
         height: 1500,
@@ -202,7 +202,7 @@ export default function VirtualSpaces() {
     <ProjectOverview
       kicker="3D workspace · 2026"
       title="Virtual Spaces"
-      intro="A 3D office that shows what your coding agents are doing. Virtual Spaces reads the local logs, databases and process table that agent tools leave behind, then turns them into a place you can watch: agents claim desks, bays light up while a tool runs, and dev servers start from inside the scene. Nothing leaves the machine."
+      intro="A 3D office that shows what your coding agents are doing. Virtual Spaces reads the local logs, databases and process table that agent tools leave behind, then turns them into a place you can watch: agents claim desks, bays light up while a tool runs, characters trade short, activity-aware lines, and dev servers start from inside the scene. Nothing leaves the machine."
       iconNode={
         <img
           src="/assets/projects/virtual-office/icon.svg"
@@ -234,7 +234,7 @@ export default function VirtualSpaces() {
       }
       brief={isShowcase ? undefined : BRIEF}
       preview={{
-        src: "/assets/projects/virtual-office/day.webp",
+        src: "/assets/projects/virtual-office/day-showcase.webp",
         alt: "Virtual Spaces office at day with desks, agents, a lounge and a terrace court",
         width: 2400,
         height: 1500,

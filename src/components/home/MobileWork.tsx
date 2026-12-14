@@ -136,8 +136,8 @@ const SIDE_BUILDS: Project[] = [
     to: "/projects/virtual-office",
     eyebrow: "3D workspace · 2026",
     body: "",
-    tags: ["React Three Fiber"],
-    image: "/assets/projects/virtual-office/day.webp",
+    tags: ["Live status", "Rust + Tauri"],
+    image: "/assets/projects/virtual-office/day-showcase.webp",
   },
   {
     id: "stackmap",
@@ -146,7 +146,7 @@ const SIDE_BUILDS: Project[] = [
     eyebrow: "Local-first infrastructure map · 2026",
     body: "Map projects, cloud resources, key relationships, and rotation history.",
     tags: ["React", "ELK", "MCP"],
-    image: "/assets/projects/stackmap/system-map.png",
+    image: "/assets/projects/stackmap/system-map-closeup.png",
   },
 ]
 
