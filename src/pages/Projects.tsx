@@ -1,79 +1,17 @@
-import { useEffect, useRef } from "react"
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
+import { useState } from "react"
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import HomeNav from "../components/home/HomeNav"
-
-const TABS = [
-  { to: "/projects", label: "Overview", end: true },
-  { to: "/projects/client-portal", label: "Client Portal" },
-  { to: "/projects/logistics", label: "Logistics" },
-  { to: "/projects/vitech", label: "ViTech" },
-  {
-    to: "/projects/load-balancer-monitoring",
-    label: "Load Balancer",
-  },
-  { to: "/projects/finance", label: "Finance" },
-  { to: "/projects/huntxp", label: "HuntXP" },
-  { to: "/projects/recycling-platform", label: "Recycling Platform" },
-  { to: "/projects/virtual-office", label: "Virtual Spaces" },
-  { to: "/projects/printset", label: "PrintSet", end: true },
-  { to: "/projects/devcp", label: "DevCP" },
-  { to: "/projects/stackmap", label: "StackMap" },
-]
+import { PROJECT_NAV, PROJECT_NAV_GROUPS } from "../components/projects/projectNav"
 
 export default function Projects() {
   const { pathname } = useLocation()
-  const navRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const nav = navRef.current
-    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (!nav || !active) return
-
-    const navRect = nav.getBoundingClientRect()
-    const activeRect = active.getBoundingClientRect()
-
-    if (activeRect.right > navRect.right) {
-      nav.scrollLeft += activeRect.right - navRect.right + 8
-    } else if (activeRect.left < navRect.left) {
-      nav.scrollLeft -= navRect.left - activeRect.left + 8
-    }
-  }, [pathname])
 
   return (
     <div className="min-h-screen bg-[#F4F0E8] text-[#11161D] antialiased">
       <HomeNav showExperience={false} />
 
       <main className="mx-auto max-w-[1240px] px-5 pb-16 pt-8 sm:px-8">
-        <div className="flex flex-col gap-3 border-b border-slate-300 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            to="/projects"
-            className="text-sm font-semibold text-teal-700 transition-colors hover:text-teal-900"
-          >
-            Projects
-          </Link>
-          <nav
-            ref={navRef}
-            aria-label="Project sections"
-            className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1"
-          >
-            {TABS.map((tab) => (
-              <NavLink
-                key={tab.to}
-                to={tab.to}
-                end={tab.end}
-                className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "bg-[#11161D] text-white"
-                      : "text-slate-500 hover:bg-white/60 hover:text-slate-950"
-                  }`
-                }
-              >
-                {tab.label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+        <ProjectNavBar key={pathname} pathname={pathname} />
 
         <div className="pt-8">
           <Outlet />
@@ -92,5 +30,156 @@ export default function Projects() {
         </div>
       </footer>
     </div>
+  )
+}
+
+function ProjectNavBar({ pathname }: { pathname: string }) {
+  const navigate = useNavigate()
+  const [switcherOpen, setSwitcherOpen] = useState(false)
+  const [filter, setFilter] = useState("")
+  const activeIndex = Math.max(
+    0,
+    PROJECT_NAV.findIndex((item) => item.to === pathname),
+  )
+  const activeProject = PROJECT_NAV[activeIndex]
+  const query = filter.trim().toLowerCase()
+
+  return (
+    <nav
+      aria-label="Project navigation"
+      className="border-b border-slate-300 pb-4"
+    >
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <Link
+            to="/projects"
+            className="shrink-0 text-sm font-semibold text-teal-700 transition-colors hover:text-teal-900"
+          >
+            Projects
+          </Link>
+          <span aria-hidden="true" className="shrink-0 text-slate-400">
+            /
+          </span>
+          <button
+            type="button"
+            onClick={() => setSwitcherOpen((open) => !open)}
+            className="flex min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[#11161D] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+          >
+            <span className="truncate">{activeProject.label}</span>
+            <span aria-hidden="true" className="shrink-0 text-slate-300">
+              {switcherOpen ? "▴" : "▾"}
+            </span>
+          </button>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() =>
+              navigate(
+                PROJECT_NAV[
+                  (activeIndex - 1 + PROJECT_NAV.length) % PROJECT_NAV.length
+                ].to,
+              )
+            }
+            className="whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              navigate(PROJECT_NAV[(activeIndex + 1) % PROJECT_NAV.length].to)
+            }
+            className="whitespace-nowrap rounded-full border border-slate-300 bg-white/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-white sm:px-3"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+
+      {switcherOpen && (
+        <div className="mt-4 space-y-3 rounded-2xl border border-slate-300 bg-white/90 p-4 shadow-lg">
+          <div className="flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-center sm:justify-between">
+            <NavLink
+              to="/projects"
+              end
+              className="text-sm font-semibold text-teal-700 hover:underline"
+            >
+              Overview — Visual index of all 11 projects →
+            </NavLink>
+            <input
+              type="search"
+              aria-label="Filter projects by name or tag"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              placeholder="Filter projects..."
+              className="w-full rounded-full border border-slate-300 bg-[#F4F0E8]/60 px-3 py-1.5 text-sm text-[#11161D] placeholder:text-slate-400 focus:border-teal-700 focus:outline-none sm:w-56"
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {PROJECT_NAV_GROUPS.map((group) => {
+              const items = PROJECT_NAV.filter(
+                (item) =>
+                  item.group === group &&
+                  (!query ||
+                    item.label.toLowerCase().includes(query) ||
+                    item.tag?.toLowerCase().includes(query)),
+              )
+
+              if (items.length === 0) return null
+
+              return (
+                <div key={group} className="space-y-1">
+                  <h2 className="px-2 text-sm font-semibold text-teal-700">
+                    {group} ({group === "Production Systems" ? 5 : 6})
+                  </h2>
+                  <ul className="space-y-0.5">
+                    {items.map(({ to, label, tag, icon: Icon }) => (
+                      <li key={to}>
+                        <NavLink
+                          to={to}
+                          className={({ isActive }) =>
+                            `flex min-w-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                              isActive
+                                ? "bg-[#11161D] font-semibold text-white"
+                                : "text-slate-700 hover:bg-[#F4F0E8]"
+                            }`
+                          }
+                        >
+                          {Icon && (
+                            <Icon
+                              aria-hidden="true"
+                              size={16}
+                              className="shrink-0 text-slate-400"
+                            />
+                          )}
+                          <span className="min-w-0 flex-1 truncate">
+                            {label}
+                          </span>
+                          <span className="shrink-0 text-right text-xs text-slate-400">
+                            {tag}
+                          </span>
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+            {!PROJECT_NAV.some(
+              (item) =>
+                item.group !== "Index" &&
+                (!query ||
+                  item.label.toLowerCase().includes(query) ||
+                  item.tag?.toLowerCase().includes(query)),
+            ) && (
+              <p className="col-span-full py-6 text-center text-sm text-slate-500">
+                No projects match “{filter}”.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </nav>
   )
 }
