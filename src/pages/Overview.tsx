@@ -9,6 +9,7 @@ import {
   LogisticsCard,
   PrintSetCard,
   RecyclingPlatformCard,
+  StackMapCard,
   ViTechCard,
   VirtualSpacesCard,
 } from "../components/home/ProjectCards"
@@ -80,6 +81,7 @@ export default function Overview() {
           className="grid grid-cols-1 gap-4 [perspective:1200px] sm:grid-cols-2"
         >
           <DevCPCard className="sm:col-span-2" />
+          <StackMapCard />
           <PrintSetCard />
           <HuntXPCard />
           <FinanceCard />

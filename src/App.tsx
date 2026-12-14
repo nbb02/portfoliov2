@@ -24,6 +24,7 @@ const RecyclingPlatform = lazy(
 )
 const PrintSet = lazy(() => import("./components/projects/printset"))
 const DevCP = lazy(() => import("./components/projects/devcp"))
+const StackMap = lazy(() => import("./components/projects/stackmap"))
 const VirtualSpaces = lazy(
   () => import("./components/projects/virtual-spaces"),
 )
@@ -71,6 +72,7 @@ export default function App() {
             <Route path="virtual-office" element={<VirtualSpaces />} />
             <Route path="printset" element={<PrintSet />} />
             <Route path="devcp" element={<DevCP />} />
+            <Route path="stackmap" element={<StackMap />} />
             <Route path="vitech" element={<ViTech />} />
             <Route
               path="load-balancer-monitoring"

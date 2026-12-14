@@ -35,6 +35,10 @@ const SHOTS: Record<string, string[]> = {
     "/assets/projects/virtual-office/night.webp",
     "/assets/projects/virtual-office/tools-wing.webp",
   ],
+  stackmap: [
+    "/assets/projects/stackmap/system-map.png",
+    "/assets/projects/stackmap/credential-impact.png",
+  ],
 }
 
 /**

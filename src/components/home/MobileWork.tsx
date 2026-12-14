@@ -139,6 +139,15 @@ const SIDE_BUILDS: Project[] = [
     tags: ["React Three Fiber"],
     image: "/assets/projects/virtual-office/day.webp",
   },
+  {
+    id: "stackmap",
+    title: "StackMap",
+    to: "/projects/stackmap",
+    eyebrow: "Local-first infrastructure map · 2026",
+    body: "Map projects, cloud resources, key relationships, and rotation history.",
+    tags: ["React", "ELK", "MCP"],
+    image: "/assets/projects/stackmap/system-map.png",
+  },
 ]
 
 function Artwork({ project }: { project: Project }) {
@@ -389,7 +398,7 @@ export default function MobileWork() {
             </h3>
           </div>
           <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
-            5
+            6
           </span>
         </div>
       </div>
@@ -408,7 +417,7 @@ export default function MobileWork() {
         to="/projects"
         className="mt-5 flex items-center justify-center rounded-full bg-[#11161D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
       >
-        All 10 projects →
+        All 11 projects →
       </Link>
     </div>
   )

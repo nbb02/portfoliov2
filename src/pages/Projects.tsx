@@ -17,6 +17,7 @@ const TABS = [
   { to: "/projects/virtual-office", label: "Virtual Spaces" },
   { to: "/projects/printset", label: "PrintSet", end: true },
   { to: "/projects/devcp", label: "DevCP" },
+  { to: "/projects/stackmap", label: "StackMap" },
 ]
 
 export default function Projects() {

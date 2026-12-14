@@ -393,6 +393,42 @@ export function PrintSetCard({ className = "" }: { className?: string }) {
   )
 }
 
+export function StackMapCard({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      to="/projects/stackmap"
+      className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl bg-[#11161D] p-5 text-white spotlight-card ${className}`}
+    >
+      <ProjectPreview id="stackmap" opacityClass="opacity-35" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={GRID_PATTERN}
+        aria-hidden="true"
+      />
+      <div className="relative">
+        <p className="text-[10px] font-semibold text-teal-300">
+          Local-first infrastructure map · 2026
+        </p>
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em]">
+          StackMap
+        </h2>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+          Explore project, cloud, and credential relationships, then keep a
+          local rotation history.
+        </p>
+      </div>
+      <div className="relative mt-5 flex items-end justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {["ELK layouts", "PNG + SVG", "MCP editing"].map((tag) => (
+            <TagPill key={tag} tag={tag} dark />
+          ))}
+        </div>
+        <Arrow />
+      </div>
+    </Link>
+  )
+}
+
 export function RecyclingPlatformCard({
   className = "",
 }: {

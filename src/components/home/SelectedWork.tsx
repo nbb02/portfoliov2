@@ -13,6 +13,7 @@ import {
   LogisticsCard,
   PrintSetCard,
   RecyclingPlatformCard,
+  StackMapCard,
   ViTechCard,
   VirtualSpacesCard,
 } from "./ProjectCards"
@@ -84,6 +85,7 @@ export default function SelectedWork() {
             className="mt-4 grid grid-cols-1 gap-4 [perspective:1200px] sm:grid-cols-2"
           >
             <DevCPCard className="sm:col-span-2" />
+            <StackMapCard />
             <PrintSetCard />
             <HuntXPCard />
             <FinanceCard />
