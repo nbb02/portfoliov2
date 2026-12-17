@@ -34,13 +34,6 @@ export const PROJECT_NAV: ProjectNavItem[] = [
     icon: FiLayers,
   },
   {
-    to: "/projects/load-balancer-monitoring",
-    label: "Load Balancer",
-    group: "Production Systems",
-    tag: "Observability",
-    icon: FiActivity,
-  },
-  {
     to: "/projects/vitech",
     label: "ViTech",
     group: "Production Systems",
@@ -67,6 +60,13 @@ export const PROJECT_NAV: ProjectNavItem[] = [
     group: "Side Builds",
     tag: "Control Plane",
     icon: FiTerminal,
+  },
+  {
+    to: "/projects/load-balancer-monitoring",
+    label: "Load Balancer",
+    group: "Side Builds",
+    tag: "Observability",
+    icon: FiActivity,
   },
   {
     to: "/projects/stackmap",

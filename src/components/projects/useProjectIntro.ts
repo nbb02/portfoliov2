@@ -108,10 +108,10 @@ export function useProjectIntro({
         play(
           word,
           [
-            { opacity: 0, filter: "blur(10px)", translate: "0 8px" },
-            { opacity: 1, filter: "blur(0)", translate: "0 0" },
+            { opacity: 0, transform: "translate3d(0, 12px, 0) scale(0.9)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ],
-          { duration: 560, delay: index * 80, easing: EASE, fill: "backwards" },
+          { duration: 520, delay: index * 75, easing: CROSS, fill: "backwards" },
         )
       })
     } else if (intro.title === "type") {

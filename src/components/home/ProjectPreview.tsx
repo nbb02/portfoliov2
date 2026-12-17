@@ -60,27 +60,21 @@ export default function ProjectPreview({
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
   const shots = SHOTS[id] ?? []
   const [index, setIndex] = useState(0)
-  /*
-   * Two frames are mounted at a time: the one on show and the one about to be.
-   * A card used to hold all of its screenshots, so a scroll through the grid
-   * decoded every reel at once; the rest join as the reel reaches them.
-   */
-  const [mounted, setMounted] = useState(() => Math.min(2, shots.length))
 
   useEffect(() => {
     if (!inView || reduceMotion || shots.length < 2) return
 
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % shots.length)
-      /* Grows with the reel, in the timer rather than an effect: a card only
-         keeps the frames it has reached. */
-      setMounted((current) => Math.min(shots.length, current + 1))
     }, 2400)
 
     return () => window.clearInterval(timer)
   }, [inView, reduceMotion, shots.length])
 
   if (shots.length === 0) return null
+
+  const nextIndex = (index + 1) % shots.length
+  const prevIndex = (index - 1 + shots.length) % shots.length
 
   return (
     <div
@@ -89,17 +83,27 @@ export default function ProjectPreview({
       className="pointer-events-none absolute inset-0"
       aria-hidden="true"
     >
-      {shots.slice(0, mounted).map((src, shotIndex) => (
-        <img
-          key={src}
-          src={src}
-          alt=""
-          loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-700 ease-out ${
-            shotIndex === index ? `${opacityClass} scale-100` : "opacity-0 scale-105"
-          }`}
-        />
-      ))}
+      {shots.map((src, shotIndex) => {
+        const isCurrent = shotIndex === index
+        const isAdjacent =
+          inView &&
+          shots.length > 1 &&
+          (shotIndex === nextIndex || shotIndex === prevIndex)
+        if (!isCurrent && !isAdjacent) return null
+
+        return (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-700 ease-out ${
+              isCurrent ? `${opacityClass} scale-100` : "opacity-0 scale-105"
+            }`}
+          />
+        )
+      })}
     </div>
   )
 }

@@ -5,9 +5,9 @@ import ProjectOverview from "./ProjectOverview"
 export default function ClientPortal() {
   return (
     <ProjectOverview
-      kicker="Enterprise platform · 2026–Present"
+      kicker="Enterprise platform · May–Dec 2026"
       title="Client Portal Platform"
-      intro="An existing multi-tenant operations portal covering CRM, project delivery, and a large modular add-on system. I contribute across tenancy, authorization, and delivery workflows."
+      intro="An existing multi-tenant operations portal covering CRM, project delivery, and a large modular add-on system. I contributed across tenancy, authorization, and delivery workflows."
       icon={FiUsers}
       art={<PortalArt className="h-52 w-full" />}
       stack={[
@@ -23,7 +23,7 @@ export default function ClientPortal() {
       tags={["Multiple clients", "Authorization", "Add-on modules"]}
       meta={[
         { label: "Role", value: "Software Developer" },
-        { label: "Timeline", value: "May 2026 – Present" },
+        { label: "Timeline", value: "May 2026 – December 2026" },
         {
           label: "Focus",
           value: "Tenancy, authorization, reliable delivery",

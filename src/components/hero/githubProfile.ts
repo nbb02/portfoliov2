@@ -20,12 +20,12 @@ export const PROFILE_TABS = [
 ] as const
 
 export const INTRO =
-  "I build systems that have to hold up under real load — multi-tenant platforms, realtime dispatch, and the monitoring that proves they work. Currently shipping full-stack features on an enterprise operations platform."
+  "I build systems that have to hold up under real load — multi-tenant platforms, realtime dispatch, and the monitoring that proves they work. Most recently shipped full-stack features on an enterprise operations platform."
 
 export const SELECTED_WORK = [
   {
     name: "Client Portal Platform",
-    period: "2026 – now",
+    period: "May – Dec 2026",
     link: "https://nbb02.github.io/#/projects/client-portal",
     blurb:
       "CRM and project delivery in one tenant-scoped portal — isolated add-on modules, policy-based RBAC, audit trails.",
@@ -75,32 +75,17 @@ export const SELECTED_WORK = [
 
 export const RIGHT_NOW = [
   {
-    label: "Role",
-    value:
-      "Full-Stack Software Developer · enterprise software company · May 2026 – present",
+    label: "Status",
+    value: "Open to full-stack & backend roles",
   },
   {
     label: "Building",
-    value: "CRM and project delivery inside a multi-tenant portal",
-  },
-  {
-    label: "Focus",
     value:
-      "Tenant-scoped boundaries, policy-based RBAC, audit trails, versioned add-on modules",
+      "Side builds across delivery workflows, DevCP, and travel/itinerary tooling",
   },
   {
-    label: "Day to day",
-    value:
-      "Laravel · PHP · React · TypeScript · Inertia.js · Pest / PHPUnit / Vitest",
-  },
-  {
-    label: "Before this",
-    value:
-      "Logistics platform at ~50k registered users — realtime tracking, AWS infra, Prometheus + Grafana + Loki",
-  },
-  {
-    label: "Education",
-    value: "BS Information Technology, Magna Cum Laude · July 2025",
+    label: "Exploring",
+    value: "Rust desktop UI & systems tooling (Tauri, GPUI)",
   },
 ] as const
 
@@ -153,7 +138,7 @@ export const EXPERIENCE = [
   {
     role: "Full-Stack Software Developer",
     org: "Enterprise software company",
-    period: "May 2026 – present",
+    period: "May 2026 – Dec 2026",
     detail:
       "Multi-tenant CRM and delivery platform; tenant isolation, RBAC, add-on modules, 500+ test files",
   },

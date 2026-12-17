@@ -2,7 +2,6 @@ import * as THREE from "three"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import {
   useGLTF,
-  ContactShadows,
   OrbitControls,
   Html,
 } from "@react-three/drei"
@@ -94,7 +93,7 @@ function Model({
       screen,
       screenGeometry.aspect,
       maxAnisotropy,
-      THREE.LinearMipmapNearestFilter,
+      THREE.LinearMipmapLinearFilter,
     )
     if (maxOffset === null) {
       return
@@ -429,13 +428,6 @@ export default function Laptop({
             <ReadySignal onReady={onReady} />
           </Suspense>
           <FallbackEnvironment />
-          <ContactShadows
-            position={[0, -4.5, 0]}
-            scale={20}
-            blur={2}
-            far={4.5}
-            frames={1}
-          />
           <OrbitControls
             ref={controlsRef}
             enablePan={false}

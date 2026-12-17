@@ -40,7 +40,7 @@ export function ClientPortalCard({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/projects/client-portal"
-      className={`group relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl bg-[#11161D] p-6 text-white shadow-xl spotlight-card ${className}`}
+      className={`group relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-2xl bg-[#11161D] p-6 text-white shadow-xl spotlight-card ${className}`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-25"
@@ -48,7 +48,7 @@ export function ClientPortalCard({ className = "" }: { className?: string }) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.18)_0%,transparent_70%)]"
         aria-hidden="true"
       />
       <PortalArt className="absolute bottom-24 right-1 h-40 w-[56%] text-teal-300/35" />
@@ -65,7 +65,7 @@ export function ClientPortalCard({ className = "" }: { className?: string }) {
 
       <div className="relative">
         <p className="text-xs font-semibold text-teal-300">
-          Enterprise platform · 2026–Present
+          Enterprise platform · May–Dec 2026
         </p>
         <h2 className="mt-3 max-w-md text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
           Client Portal Platform
@@ -97,28 +97,29 @@ export function LoadBalancerCard({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/projects/load-balancer-monitoring"
-      className={`group relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-2xl border border-slate-800 bg-[#11161D] p-5 text-white spotlight-card ${className}`}
+      className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-[#11161D] p-5 text-white spotlight-card ${className}`}
     >
-      <ProjectPreview id="loadBalancer" opacityClass="opacity-60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#11161D] via-[#11161D]/70 to-transparent" />
-      <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-        <FiArrowUpRight size={14} aria-hidden="true" />
-      </span>
+      <ProjectPreview id="loadBalancer" opacityClass="opacity-45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#11161D]/85 via-[#11161D]/45 to-[#11161D]/90" />
       <div className="relative">
         <p className="text-[10px] font-semibold text-teal-300">
           Local infrastructure lab · 2026
         </p>
-        <h2 className="mt-1 text-xl font-semibold">
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em]">
           Load Balancer + Observability
         </h2>
-        <p className="mt-1 text-xs text-slate-300">
-          NGINX, Prometheus, Grafana, Loki
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+          NGINX load balancing with Prometheus, Grafana, and Loki wired into one
+          local lab.
         </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+      </div>
+      <div className="relative mt-5 flex items-end justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
           {["Local lab", "Monitoring", "Docker"].map((tag) => (
             <TagPill key={tag} tag={tag} dark />
           ))}
         </div>
+        <Arrow />
       </div>
     </Link>
   )
@@ -128,26 +129,29 @@ export function ViTechCard({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/projects/vitech"
-      className={`group relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-2xl border border-slate-800 bg-[#11161D] p-5 text-white spotlight-card ${className}`}
+      className={`group relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-[#11161D] p-5 text-white spotlight-card ${className}`}
     >
-      <ProjectPreview id="vitech" opacityClass="opacity-55" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#11161D] via-[#11161D]/70 to-transparent" />
-      <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-        <FiArrowUpRight size={14} aria-hidden="true" />
-      </span>
+      <ProjectPreview id="vitech" opacityClass="opacity-45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#11161D]/85 via-[#11161D]/45 to-[#11161D]/90" />
       <div className="relative">
         <p className="text-[10px] font-semibold text-teal-300">
           Capstone project · 2024
         </p>
-        <h2 className="mt-1 text-xl font-semibold">ViTech Analytics</h2>
-        <p className="mt-1 text-xs text-slate-300">
-          Dashboards, QR check-in, role-based access
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em]">
+          ViTech Analytics
+        </h2>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+          Dashboards, QR check-in, and role-based access for a capstone
+          programme.
         </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+      </div>
+      <div className="relative mt-5 flex items-end justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
           {["Capstone", "Roles & permissions", "Dashboards"].map((tag) => (
             <TagPill key={tag} tag={tag} dark />
           ))}
         </div>
+        <Arrow />
       </div>
     </Link>
   )
@@ -486,11 +490,11 @@ export function DevCPCard({ className = "" }: { className?: string }) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,transparent_70%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-teal-400/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.14)_0%,transparent_70%)]"
         aria-hidden="true"
       />
 
@@ -528,7 +532,7 @@ export function DevCPCard({ className = "" }: { className?: string }) {
 
         <div className="relative hidden shrink-0 lg:block">
           <span
-            className="pointer-events-none absolute -inset-4 rounded-[26px] bg-gradient-to-b from-sky-400/20 to-transparent blur-2xl"
+            className="pointer-events-none absolute -inset-4 rounded-[26px] bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.22),transparent_70%)]"
             aria-hidden="true"
           />
           <img
@@ -537,6 +541,7 @@ export function DevCPCard({ className = "" }: { className?: string }) {
             width={720}
             height={312}
             loading="lazy"
+            decoding="async"
             className="relative w-[320px] rounded-xl border border-white/10 shadow-2xl"
           />
         </div>

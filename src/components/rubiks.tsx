@@ -20,6 +20,24 @@ function ReadySignal({ onReady }: { onReady?: (ready: boolean) => void }) {
   return null
 }
 
+const ROT_SPEED = { x: 0.2, y: 0.8, z: 0.15 }
+
+function RubiksModel() {
+  const gltf = useGLTF(modelUrl) as GLTF
+  const { scene } = gltf
+  const ref = useRef<THREE.Object3D>(null)
+
+  useFrame((_, delta) => {
+    if (ref.current) {
+      ref.current.rotation.x += delta * ROT_SPEED.x
+      ref.current.rotation.y += delta * ROT_SPEED.y
+      ref.current.rotation.z += delta * ROT_SPEED.z
+    }
+  })
+
+  return <primitive ref={ref} object={scene} dispose={null} />
+}
+
 export default function Rubiks({
   onReady,
 }: {
@@ -28,24 +46,6 @@ export default function Rubiks({
   const wrapperRef = useRef<HTMLDivElement>(null)
   const inView = useInView(wrapperRef, "50% 0px")
   const near = useInView(wrapperRef, "250% 0px", true)
-
-  function RubiksModel() {
-    const gltf = useGLTF(modelUrl) as GLTF
-    const { scene } = gltf
-    const ref = useRef<THREE.Object3D>(null)
-
-    const rotSpeed = { x: 0.2, y: 0.8, z: 0.15 }
-
-    useFrame((_, delta) => {
-      if (ref.current) {
-        ref.current.rotation.x += delta * rotSpeed.x
-        ref.current.rotation.y += delta * rotSpeed.y
-        ref.current.rotation.z += delta * rotSpeed.z
-      }
-    })
-
-    return <primitive ref={ref} object={scene} dispose={null} />
-  }
 
   return (
     <div ref={wrapperRef} className="h-full w-full">

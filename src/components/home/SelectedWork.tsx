@@ -51,14 +51,11 @@ export default function SelectedWork() {
       <div className="hidden min-[600px]:block">
         <div
           data-showup-group="curtain"
-          data-showup-targets=":scope > a, :scope > div > a"
+          data-showup-targets=":scope > a"
           className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12"
         >
-          <ClientPortalCard className="lg:col-span-7 lg:h-[420px]" />
-          <div className="grid gap-4 lg:col-span-5">
-            <LoadBalancerCard className="lg:h-[202px]" />
-            <ViTechCard className="lg:h-[202px]" />
-          </div>
+          <ClientPortalCard className="lg:col-span-7" />
+          <LogisticsCard className="lg:col-span-5" />
         </div>
 
         <div
@@ -66,7 +63,7 @@ export default function SelectedWork() {
           data-showup-targets=":scope > *"
           className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
         >
-          <LogisticsCard />
+          <ViTechCard className="min-h-[250px]" />
           <RecyclingPlatformCard />
         </div>
 
@@ -85,6 +82,7 @@ export default function SelectedWork() {
             className="mt-4 grid grid-cols-1 gap-4 [perspective:1200px] sm:grid-cols-2"
           >
             <DevCPCard className="sm:col-span-2" />
+            <LoadBalancerCard className="min-h-[260px]" />
             <StackMapCard />
             <PrintSetCard />
             <HuntXPCard />

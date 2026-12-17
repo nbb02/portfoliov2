@@ -163,7 +163,7 @@ export default function ProjectOverview({
       <div className="space-y-10">
         <section className="relative overflow-hidden rounded-3xl bg-[#11161D] p-6 text-white shadow-xl sm:p-10">
           <div
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.18)_0%,transparent_70%)]"
             aria-hidden="true"
           />
           <div className="relative">
@@ -329,22 +329,20 @@ export default function ProjectOverview({
                   aria-label={`Open image: ${image.alt}`}
                   className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left transition-colors hover:border-slate-300"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                    <img
-                      src={image.src}
-                      alt=""
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900/95">
+                    <div
                       aria-hidden="true"
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(20,184,166,0.12),transparent_70%)]"
                     />
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
+                      decoding="async"
                       className="relative z-10 h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.01]"
                     />
                   </div>
-                  <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/70 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                  <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/80 text-white opacity-0 transition-opacity group-hover:opacity-100">
                     <FiMaximize2 size={14} aria-hidden="true" />
                   </span>
                 </button>

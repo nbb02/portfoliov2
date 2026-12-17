@@ -1,9 +1,7 @@
 import type { IconType } from "react-icons"
 import { FaAws } from "react-icons/fa"
-import { FiFileText } from "react-icons/fi"
 import {
   SiDocker,
-  SiGooglegemini,
   SiGrafana,
   SiInertia,
   SiJira,
@@ -13,12 +11,12 @@ import {
   SiMysql,
   SiNginx,
   SiNodedotjs,
-  SiOpenai,
   SiPostgresql,
   SiPrometheus,
   SiReact,
   SiReactquery,
   SiRedis,
+  SiRust,
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si"
@@ -45,7 +43,7 @@ const engineering: StackTool[] = [
   { name: "Docker", icon: SiDocker, color: "#2496ED" },
   { name: "Grafana", icon: SiGrafana, color: "#F46800" },
   { name: "Prometheus", icon: SiPrometheus, color: "#E6522C" },
-  { name: "Loki", icon: FiFileText, color: "#B45309" },
+  { name: "Loki", icon: SiGrafana, color: "#F46800" },
   { name: "NGINX", icon: SiNginx, color: "#009639" },
   { name: "Inertia.js", icon: SiInertia, color: "#9553E9" },
   { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4" },
@@ -53,16 +51,15 @@ const engineering: StackTool[] = [
 ]
 
 const codex = { name: "Codex", logo: codexLogo }
-const gemini = { name: "Gemini", icon: SiGooglegemini, color: "#3568D4" }
 const hermes = { name: "Hermes", logo: hermesLogo }
 
 const ai: StackTool[] = [
-  { name: "ChatGPT", icon: SiOpenai, color: "#11161D" },
   codex,
-  gemini,
   { name: "Antigravity", logo: antigravityLogo },
   { name: "OpenCode", logo: openCodeLogo },
 ]
+
+const rust: StackTool = { name: "Rust", icon: SiRust, color: "#CE422B" }
 
 const planning: StackTool[] = [
   { name: "Jira", icon: SiJira, color: "#0C66E4" },
@@ -75,13 +72,15 @@ const integrations: StackTool[] = [
 ]
 
 const featuredEngineering = [
+  "MySQL",
   "React",
   "Laravel",
   "TypeScript",
   "Node.js",
-  "PostgreSQL",
+  "Redis",
   "AWS",
   "Docker",
+  "Grafana",
 ]
 
 export const stackPreview = [
@@ -96,6 +95,11 @@ export const stackGroups = [
     title: "Engineering",
     description: "Frameworks, databases, infrastructure, and observability.",
     tools: engineering,
+  },
+  {
+    title: "Exploring",
+    description: "Building Windows desktop tools in Rust, including DevCP.",
+    tools: [rust],
   },
   {
     title: "AI tools",

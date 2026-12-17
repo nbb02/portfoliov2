@@ -10,11 +10,10 @@ export const JOURNEY_ROLES: RoleItem[] = [
   {
     title: "Software Developer",
     company: "Enterprise Software Company*",
-    range: "May 2026 – Present",
-    current: true,
+    range: "May 2026 – December 2026",
     highlights: [
-      "Contributing to an existing multi-tenant portal covering CRM, project delivery, and modular add-ons.",
-      "Working on tenant isolation, authorization boundaries, audit trails, and secure integrations.",
+      "Contributed to an existing multi-tenant portal covering CRM, project delivery, and modular add-ons.",
+      "Worked on tenant isolation, authorization boundaries, audit trails, and secure integrations.",
     ],
   },
   {

@@ -169,7 +169,7 @@ export default function ProjectShowcase({
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl"
+                className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.18)_0%,transparent_70%)]"
                 aria-hidden="true"
               />
 
@@ -186,9 +186,10 @@ export default function ProjectShowcase({
                     width={activeTab.images[0].width}
                     height={activeTab.images[0].height}
                     loading="lazy"
+                    decoding="async"
                     className="block h-auto max-h-[360px] w-auto max-w-full rounded-lg border border-white/10 shadow-2xl"
                   />
-                  <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/70 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                  <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/80 text-white opacity-0 transition-opacity group-hover:opacity-100">
                     <FiMaximize2 size={14} aria-hidden="true" />
                   </span>
                 </button>
@@ -210,6 +211,7 @@ export default function ProjectShowcase({
                         width={image.width}
                         height={image.height}
                         loading="lazy"
+                        decoding="async"
                         className="block aspect-[1080/1394] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                       {image.label && (
@@ -217,7 +219,7 @@ export default function ProjectShowcase({
                           {image.label}
                         </span>
                       )}
-                      <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-950/70 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                      <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-950/80 text-white opacity-0 transition-opacity group-hover:opacity-100">
                         <FiMaximize2 size={12} aria-hidden="true" />
                       </span>
                     </button>

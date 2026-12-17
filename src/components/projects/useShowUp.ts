@@ -49,14 +49,14 @@ function play(
   }
 
   if (variant === "curtain") {
-    const delay = index * 80
+    const delay = index * 75
     created.push(
       el.animate(
         [
-          { clipPath: "inset(0 0 100% 0 round 16px)" },
-          { clipPath: "inset(0 0 0 0 round 16px)" },
+          { opacity: 0, transform: "translate3d(0, 16px, 0) scale(0.97)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
         ],
-        { duration: 700, delay, easing: EASE, fill: "backwards" },
+        { duration: 560, delay, easing: EASE, fill: "backwards" },
       ),
     )
 
@@ -64,8 +64,8 @@ function play(
     if (media) {
       created.push(
         media.animate(
-          [{ scale: "1.18" }, { scale: "1" }],
-          { duration: 1000, delay, easing: EASE, fill: "backwards" },
+          [{ transform: "scale(1.08)" }, { transform: "scale(1)" }],
+          { duration: 850, delay, easing: EASE, fill: "backwards" },
         ),
       )
     }
@@ -78,15 +78,14 @@ function play(
         [
           {
             opacity: 0,
-            transform: "rotateX(-75deg) translateY(30px)",
-            transformOrigin: "50% 0",
+            transform: "translate3d(0, 28px, 0) rotate(-1.5deg) scale(0.96)",
           },
-          { opacity: 1, transform: "none", transformOrigin: "50% 0" },
+          { opacity: 1, transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)" },
         ],
         {
-          duration: 750,
-          delay: index * 110,
-          easing: "cubic-bezier(.2,1.3,.4,1)",
+          duration: 620,
+          delay: index * 85,
+          easing: "cubic-bezier(.2,1.25,.4,1)",
           fill: "backwards",
         },
       ),
@@ -97,12 +96,12 @@ function play(
   created.push(
     el.animate(
       [
-        { opacity: 0, translate: "0 48px", filter: "blur(14px)" },
-        { opacity: 1, translate: "0 0", filter: "blur(0)" },
+        { opacity: 0, transform: "translate3d(0, 36px, 0)" },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
       ],
       {
-        duration: 750,
-        delay: index * 80,
+        duration: 620,
+        delay: index * 75,
         easing: EASE,
         fill: "backwards",
       },

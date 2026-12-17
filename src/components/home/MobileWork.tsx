@@ -42,22 +42,12 @@ const SYSTEMS: Project[] = [
     id: "client-portal",
     title: "Client Portal Platform",
     to: "/projects/client-portal",
-    eyebrow: "Enterprise platform · 2026–Present",
+    eyebrow: "Enterprise platform · May–Dec 2026",
     body: "A multi-tenant operations portal covering CRM, project delivery, and modular add-ons.",
     tags: ["Multiple clients", "Authorization", "Add-on modules"],
     art: PortalArt,
     artClass: "absolute -right-8 bottom-20 h-36 w-[62%] text-teal-300/35",
     texture: "grid",
-  },
-  {
-    id: "load-balancer",
-    title: "Load Balancer + Observability",
-    to: "/projects/load-balancer-monitoring",
-    eyebrow: "Local infrastructure lab · 2026",
-    body: "NGINX load balancing with Prometheus, Grafana and Loki wired into one local lab.",
-    tags: ["Local lab", "Monitoring", "Docker"],
-    image:
-      "/assets/projects/load-balancer-monitoring/Load Balancer Visualizer.webp",
   },
   {
     id: "vitech",
@@ -102,6 +92,16 @@ const SIDE_BUILDS: Project[] = [
     tags: ["Tauri"],
     image: "/assets/projects/devcp/peek.png",
     wide: true,
+  },
+  {
+    id: "load-balancer",
+    title: "Load Balancer + Observability",
+    to: "/projects/load-balancer-monitoring",
+    eyebrow: "Local infrastructure lab · 2026",
+    body: "",
+    tags: ["Local lab"],
+    image:
+      "/assets/projects/load-balancer-monitoring/Load Balancer Visualizer.webp",
   },
   {
     id: "printset",
@@ -166,6 +166,8 @@ function Artwork({ project }: { project: Project }) {
         <img
           src={project.image}
           alt=""
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
@@ -195,6 +197,7 @@ function Tile({ project, compact }: { project: Project; compact?: boolean }) {
           src={project.image}
           alt=""
           loading="lazy"
+          decoding="async"
           aria-hidden="true"
           className={
             project.wide

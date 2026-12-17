@@ -18,30 +18,50 @@ const ProfessionalExperience = lazy(
 )
 
 export default function HomeV2() {
-  const [hero3dActive, setHero3dActive] = useState(false)
+  const [rubiks3dActive, setRubiks3dActive] = useState(false)
+  const [laptop3dActive, setLaptop3dActive] = useState(false)
   const [laptopReady, setLaptopReady] = useState(false)
   const [rubiksReady, setRubiksReady] = useState(false)
 
   useEffect(() => {
-    if (hero3dActive) return
+    if (rubiks3dActive) return
     let idle = 0
     const timer = window.setTimeout(() => {
       if ("requestIdleCallback" in window) {
-        idle = window.requestIdleCallback(() => setHero3dActive(true), {
-          timeout: 1800,
+        idle = window.requestIdleCallback(() => setRubiks3dActive(true), {
+          timeout: 1200,
         })
       } else {
-        setHero3dActive(true)
+        setRubiks3dActive(true)
       }
     }, 350)
     return () => {
       window.clearTimeout(timer)
       if (idle) window.cancelIdleCallback(idle)
     }
-  }, [hero3dActive])
+  }, [rubiks3dActive])
+
+  useEffect(() => {
+    if (laptop3dActive || !rubiksReady) return
+    let idle = 0
+    const timer = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => setLaptop3dActive(true), {
+          timeout: 800,
+        })
+      } else {
+        setLaptop3dActive(true)
+      }
+    }, 250)
+    return () => {
+      window.clearTimeout(timer)
+      if (idle) window.cancelIdleCallback(idle)
+    }
+  }, [laptop3dActive, rubiksReady])
 
   const activateHero3d = () => {
-    if (!hero3dActive) setHero3dActive(true)
+    if (!rubiks3dActive) setRubiks3dActive(true)
+    if (!laptop3dActive) setLaptop3dActive(true)
   }
 
   return (
@@ -198,7 +218,7 @@ export default function HomeV2() {
                     className="pointer-events-none relative z-[1] h-full w-full object-contain"
                   />
                 )}
-                {hero3dActive && (
+                {laptop3dActive && (
                   <div className="absolute inset-0 z-[2]">
                     <Suspense fallback={null}>
                       <Laptop onReady={setLaptopReady} />
@@ -216,7 +236,7 @@ export default function HomeV2() {
                     className="pointer-events-none h-full w-full object-contain"
                   />
                 )}
-                {hero3dActive && (
+                {rubiks3dActive && (
                   <div className="absolute inset-0">
                     <Suspense fallback={null}>
                       <Rubiks onReady={setRubiksReady} />
@@ -226,7 +246,7 @@ export default function HomeV2() {
               </div>
 
               <div className="absolute -right-2 top-5 hidden rounded-full border border-slate-300 bg-white/90 px-4 py-2 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur sm:block">
-                Currently building: enterprise client portals
+                Open to new roles · Full-stack &amp; backend
               </div>
             </div>
           </div>
