@@ -1,4 +1,12 @@
-import { FiDatabase, FiLock, FiSmartphone, FiTrendingUp } from "react-icons/fi"
+import {
+  FiActivity,
+  FiCalendar,
+  FiDatabase,
+  FiLock,
+  FiMessageSquare,
+  FiSmartphone,
+  FiTrendingUp,
+} from "react-icons/fi"
 import ProjectOverview from "./ProjectOverview"
 
 export default function Finance() {
@@ -16,6 +24,7 @@ export default function Finance() {
         "Drizzle",
         "TanStack Query",
         "Vercel AI SDK",
+        "MCP",
         "Tailwind",
         "Vercel",
       ]}
@@ -29,9 +38,9 @@ export default function Finance() {
         what: {
           title: "A ledger the assistant can use.",
           points: [
-            "One record: cash, debts, budgets, bills, and investments.",
-            "Tool access: the assistant queries and changes the same rows as the UI.",
-            "Phone first: installable PWA with offline reads and a one-hand nav.",
+            "Accounts and ledger: cash, liabilities, and receivables; income, expenses, transfers, loans, lending, and debt collection.",
+            "Planning: monthly budgets with category caps, plus fixed, variable, and installment bills and subscriptions.",
+            "Investments and assistant: venture groupings track capital, returns, and ROI, while the assistant queries and acts on the same records.",
           ],
         },
         how: {
@@ -43,6 +52,38 @@ export default function Finance() {
           ],
         },
       }}
+      features={[
+        {
+          title: "Accounts & ledger",
+          text: "Accounts separate cash, liabilities, and receivables; transactions cover income, expenses, transfers, loans, lending, and debt collection.",
+          icon: FiDatabase,
+        },
+        {
+          title: "Budgets",
+          text: "Monthly category caps with progress states and budget status available to the assistant.",
+          icon: FiActivity,
+        },
+        {
+          title: "Bills & subscriptions",
+          text: "Fixed, variable, and installment schedules with paid, due-soon, and estimated recurring states.",
+          icon: FiCalendar,
+        },
+        {
+          title: "Investments",
+          text: "Venture groupings track capital, returns, net profit, and ROI.",
+          icon: FiTrendingUp,
+        },
+        {
+          title: "AI assistant",
+          text: "Streaming tool results and contextual output across accounts, transactions, budgets, bills, notes, and investments.",
+          icon: FiMessageSquare,
+        },
+        {
+          title: "Notes & MCP",
+          text: "Notes as a tool domain, sanitized tool output, and an MCP server scoped to the user's existing rights.",
+          icon: FiLock,
+        },
+      ]}
       preview={{
         src: "/assets/projects/finance/ai-assistant.webp",
         alt: "Finance PWA AI assistant screen",
@@ -71,12 +112,12 @@ export default function Finance() {
         },
         {
           label: "AI boundary",
-          text: "Provider keys stay encrypted; tool calls are filtered by userId.",
+          text: "Provider keys use AES-256-GCM encryption on the server; tool calls are filtered by userId.",
           icon: FiLock,
         },
         {
           label: "Offline",
-          text: "The PWA caches reads and keeps a one-hand mobile nav.",
+          text: "The PWA caches reads with cache-first TanStack Query views, background revalidation, and a one-hand mobile nav.",
           icon: FiSmartphone,
         },
       ]}
