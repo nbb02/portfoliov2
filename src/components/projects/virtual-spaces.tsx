@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react"
-import { FiGitBranch, FiLayers, FiMonitor } from "react-icons/fi"
+import {
+  FiActivity,
+  FiGitBranch,
+  FiLayers,
+  FiMonitor,
+  FiSliders,
+  FiUsers,
+} from "react-icons/fi"
 import { Link, useSearchParams } from "react-router-dom"
 import ProjectOverview, { type ProjectBrief } from "./ProjectOverview"
 import ProjectShowcase, { type ShowcaseTab } from "./ProjectShowcase"
@@ -118,6 +125,39 @@ const BRIEF: ProjectBrief = {
   },
 }
 
+const FEATURES = [
+  {
+    title: "Live tool status",
+    text: "Reads local logs, databases, and the process table for OpenCode, Codex, and Antigravity; bays light while a tool runs.",
+    icon: FiActivity,
+  },
+  {
+    title: "Agent presence",
+    text: "Agents claim desks, visit the break room, and wander the farm when idle.",
+    icon: FiUsers,
+  },
+  {
+    title: "Dev servers",
+    text: "Start and stop local dev servers from inside the scene; projects open in real console windows.",
+    icon: FiMonitor,
+  },
+  {
+    title: "Settings editing",
+    text: "Edit .local/settings.json from the UI without touching the file directly.",
+    icon: FiSliders,
+  },
+  {
+    title: "Day, night & clean view",
+    text: "Day/night palettes, scene keys 1–3, free-fly V, and a clean view H for HUD-free captures.",
+    icon: FiLayers,
+  },
+  {
+    title: "Three scenes, one renderer",
+    text: "The office, Tools Wing, and farm share one React Three Fiber canvas; scene switching swaps a data-driven subtree.",
+    icon: FiGitBranch,
+  },
+] as const
+
 const NOTES = [
   {
     label: "Scene",
@@ -126,7 +166,7 @@ const NOTES = [
   },
   {
     label: "Bridges",
-    text: "Endpoints return derived state, never raw logs.",
+    text: "Loopback-only, origin-checked endpoints return derived state, never raw logs or file paths.",
     icon: FiGitBranch,
   },
   {
@@ -233,6 +273,7 @@ export default function VirtualSpaces() {
         </div>
       }
       brief={isShowcase ? undefined : BRIEF}
+      features={isShowcase ? undefined : FEATURES}
       preview={{
         src: "/assets/projects/virtual-office/day-showcase.webp",
         alt: "Virtual Spaces office at day with desks, agents, a lounge and a terrace court",

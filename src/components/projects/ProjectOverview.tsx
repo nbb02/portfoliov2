@@ -176,7 +176,7 @@ export default function ProjectOverview({
   iconNode?: ReactNode
   meta: Meta[]
   brief?: ProjectBrief
-  features?: FeatureCard[]
+  features?: readonly FeatureCard[]
   notes?: BuildNotes
   gallery?: GalleryImage[]
   preview?: PreviewImage

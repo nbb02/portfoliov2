@@ -1,5 +1,14 @@
 import { useEffect, useRef } from "react"
-import { FiMonitor, FiMove, FiPrinter } from "react-icons/fi"
+import {
+  FiCpu,
+  FiDatabase,
+  FiGrid,
+  FiLayout,
+  FiMonitor,
+  FiMove,
+  FiPrinter,
+  FiRefreshCw,
+} from "react-icons/fi"
 import { Link, useSearchParams } from "react-router-dom"
 import ProjectOverview, { type ProjectBrief } from "./ProjectOverview"
 import ProjectShowcase, { type ShowcaseTab } from "./ProjectShowcase"
@@ -157,16 +166,49 @@ const BRIEF: ProjectBrief = {
   },
 }
 
-const NOTES = [
+const FEATURES = [
   {
-    label: "Geometry",
-    text: "Every box is stored in inches, never pixels.",
+    title: "Four layout modes",
+    text: "Single photo, slot templates, paginated grids, and hand-placed free boxes; each page owns its layout mode.",
+    icon: FiLayout,
+  },
+  {
+    title: "Slots & paper",
+    text: "Named slot templates and saved custom paper sizes, including an ID preset that derives height from the photo.",
+    icon: FiGrid,
+  },
+  {
+    title: "Precision & crop",
+    text: "Positions in inches, eight-handle crop, quarter-turn rotation, five fit rules, magnet snap, and 1/16 in key nudges.",
     icon: FiMove,
   },
   {
-    label: "Output",
-    text: "Screen, print and PDF read the same placed boxes.",
+    title: "Undo & bundles",
+    text: "Undo/redo, multiple autosaved layouts, and a portable .printset bundle that moves documents and photos between machines.",
+    icon: FiRefreshCw,
+  },
+  {
+    title: "Exact output",
+    text: "Exact-size PDF export at up to 300 dpi with a 4096 px long-edge cap, plus a 1:1 print stylesheet.",
     icon: FiPrinter,
+  },
+  {
+    title: "Optional AI bridge",
+    text: "Local MCP edits go through the same store as the toolbar, so agent changes are undoable and off by default.",
+    icon: FiCpu,
+  },
+] as const
+
+const NOTES = [
+  {
+    label: "Geometry",
+    text: "Every placed box stores x, y, width, and height in inches and feeds screen, print, and pdf-lib from one PlacedItem[]; transform order is rotation → crop → fit → pan.",
+    icon: FiMove,
+  },
+  {
+    label: "Engine",
+    text: "Layout maths lives in a React-free TypeScript library covered by 123 tests; photos decode with EXIF orientation and dedupe in IndexedDB by content hash.",
+    icon: FiDatabase,
   },
   {
     label: "Desktop",
@@ -283,6 +325,7 @@ export default function PrintSet() {
         </div>
       }
       brief={isShowcase ? undefined : BRIEF}
+      features={isShowcase ? undefined : FEATURES}
       preview={{
         src: "/assets/projects/printset/editor-grid.webp",
         alt: "PrintSet editor with a four-photo grid on Letter paper",
