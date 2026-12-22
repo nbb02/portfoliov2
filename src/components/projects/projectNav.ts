@@ -58,7 +58,7 @@ export const PROJECT_NAV: ProjectNavItem[] = [
     to: "/projects/devcp",
     label: "DevCP",
     group: "Side Builds",
-    tag: "Control Plane",
+    tag: "Control Panel",
     icon: FiTerminal,
   },
   {
