@@ -22,7 +22,7 @@ export default function StackSection() {
 
       <div
         ref={gridRef}
-        className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8 xl:grid-cols-16"
+        className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8 xl:grid-cols-17"
       >
         {stackPreview.map((tool) => (
           <StackTile key={tool.name} tool={tool} compact />

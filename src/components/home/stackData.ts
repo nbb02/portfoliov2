@@ -1,24 +1,34 @@
 import type { IconType } from "react-icons"
+import { FiCpu } from "react-icons/fi"
 import { FaAws } from "react-icons/fa"
 import {
   SiDocker,
+  SiExpress,
+  SiFastapi,
   SiGrafana,
+  SiGo,
   SiInertia,
+  SiJavascript,
   SiJira,
   SiLaravel,
   SiLinear,
   SiModelcontextprotocol,
   SiMysql,
+  SiNextdotjs,
   SiNginx,
   SiNodedotjs,
+  SiPhp,
   SiPostgresql,
   SiPrometheus,
+  SiPython,
   SiReact,
   SiReactquery,
   SiRedis,
   SiRust,
   SiTailwindcss,
+  SiTauri,
   SiTypescript,
+  SiVite,
 } from "react-icons/si"
 
 import antigravityLogo from "../../assets/stack/antigravity.svg"
@@ -33,9 +43,13 @@ export type StackTool = { name: string; shortName?: string } & (
 
 const engineering: StackTool[] = [
   { name: "React", icon: SiReact, color: "#61DAFB" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
   { name: "Laravel", icon: SiLaravel, color: "#FF2D20" },
+  { name: "PHP", icon: SiPhp, color: "#777BB4" },
   { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
   { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+  { name: "Express", icon: SiExpress, color: "#000000" },
   { name: "MySQL", icon: SiMysql, color: "#4479A1" },
   { name: "PostgreSQL", shortName: "Postgres", icon: SiPostgresql, color: "#4169E1" },
   { name: "Redis", icon: SiRedis, color: "#DC382D" },
@@ -48,6 +62,7 @@ const engineering: StackTool[] = [
   { name: "Inertia.js", icon: SiInertia, color: "#9553E9" },
   { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4" },
   { name: "TanStack", icon: SiReactquery, color: "#FF4154" },
+  { name: "Vite", icon: SiVite, color: "#646CFF" },
 ]
 
 const codex = { name: "Codex", logo: codexLogo }
@@ -59,7 +74,14 @@ const ai: StackTool[] = [
   { name: "OpenCode", logo: openCodeLogo },
 ]
 
-const rust: StackTool = { name: "Rust", icon: SiRust, color: "#CE422B" }
+const exploring: StackTool[] = [
+  { name: "Rust", icon: SiRust, color: "#CE422B" },
+  { name: "GPUI", icon: FiCpu, color: "#D97706" },
+  { name: "Tauri", icon: SiTauri, color: "#24C8D8" },
+  { name: "Python", icon: SiPython, color: "#3776AB" },
+  { name: "FastAPI", icon: SiFastapi, color: "#009688" },
+  { name: "Go", icon: SiGo, color: "#00ADD8" },
+]
 
 const planning: StackTool[] = [
   { name: "Jira", icon: SiJira, color: "#0C66E4" },
@@ -74,6 +96,7 @@ const integrations: StackTool[] = [
 const featuredEngineering = [
   "MySQL",
   "React",
+  "Next.js",
   "Laravel",
   "TypeScript",
   "Node.js",
@@ -98,8 +121,9 @@ export const stackGroups = [
   },
   {
     title: "Exploring",
-    description: "Building Windows desktop tools in Rust, including DevCP.",
-    tools: [rust],
+    description:
+      "Building desktop tools with Rust, GPUI, and Tauri, and exploring API development with Python, FastAPI, and Go.",
+    tools: exploring,
   },
   {
     title: "AI tools",
