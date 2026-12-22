@@ -1,4 +1,12 @@
-import { FiGrid, FiHeart, FiLink, FiUsers } from "react-icons/fi"
+import {
+  FiAward,
+  FiCalendar,
+  FiGrid,
+  FiHeart,
+  FiLink,
+  FiServer,
+  FiUsers,
+} from "react-icons/fi"
 import { RecyclingArt } from "../home/ProjectArt"
 import ProjectOverview from "./ProjectOverview"
 
@@ -21,7 +29,7 @@ export default function RecyclingPlatform() {
         what: {
           title: "A reward loop for three audiences.",
           points: [
-            "Residents: log collections, earn points, and redeem rewards.",
+            "Residents: log collections, earn points, unlock tiers, and redeem rewards.",
             "Partners: manage stock, exchanges, and reimbursements.",
             "Admins: approve events, collections, and reward issuance.",
           ],
@@ -29,16 +37,48 @@ export default function RecyclingPlatform() {
         how: {
           title: "Verified by QR, recorded on chain.",
           points: [
-            "Three roles share one API; permissions live in middleware instead of duplicated screens.",
+            "Three roles share one API; Sanctum and role middleware keep permissions in one place.",
             "QR codes expire, so a screenshot cannot be replayed later.",
-            "Chain hashes record reward issuance without putting user data on-chain.",
+            "Verification compares the expected payload with the blockchain node; hashes record rewards without user data on-chain, and failed checks can be retried.",
           ],
         },
       }}
+      features={[
+        {
+          title: "Role-based access",
+          text: "Residents, partner stores, and admins share one Laravel API with Sanctum tokens and role middleware.",
+          icon: FiUsers,
+        },
+        {
+          title: "Collections & points",
+          text: "A recyclables catalog with per-type point values, collection logging, and points based on cumulative kilograms.",
+          icon: FiHeart,
+        },
+        {
+          title: "QR verification",
+          text: "Time-limited QR codes cover recycling collections, reward exchanges, and event check-in.",
+          icon: FiGrid,
+        },
+        {
+          title: "Tiers & rewards",
+          text: "Cumulative kilograms unlock tiers; partner-store carts track stock and point exchanges.",
+          icon: FiAward,
+        },
+        {
+          title: "Community events",
+          text: "Event participation, attendance, approvals, and point distribution.",
+          icon: FiCalendar,
+        },
+        {
+          title: "Blockchain ledger",
+          text: "Collections, exchanges, reimbursements, and tier rewards store a transaction hash, with admin retries for failed verification.",
+          icon: FiLink,
+        },
+      ]}
       notes={[
         {
           label: "Role model",
-          text: "Three frontends share one Laravel API and role-scoped middleware.",
+          text: "Three role-specific static frontends under public/html share one API and role-scoped middleware.",
           icon: FiUsers,
         },
         {
@@ -48,8 +88,13 @@ export default function RecyclingPlatform() {
         },
         {
           label: "Chain record",
-          text: "Reward events store a transaction hash and can be retried.",
+          text: "The verification endpoint compares expected data with the blockchain node; reward events store a transaction hash and can be retried.",
           icon: FiLink,
+        },
+        {
+          label: "Platform",
+          text: "Laravel 12/PHP 8.2, Sanctum, MySQL, queued notifications and transactional mail, Docker, and Vite/Tailwind.",
+          icon: FiServer,
         },
       ]}
       nextHref="/projects/virtual-office"
