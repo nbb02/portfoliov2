@@ -54,7 +54,7 @@ const SYSTEMS: Project[] = [
     title: "ViTech Analytics",
     to: "/projects/vitech",
     eyebrow: "Capstone project · 2024",
-    body: "Dashboards, QR check-in and role-based access for a capstone programme.",
+    body: "Population dashboards, multi-dimensional filters, configurable form inputs, and role-based access.",
     tags: ["Capstone", "Roles & permissions", "Dashboards"],
     image: "/assets/projects/vitech/dashboard.webp",
   },

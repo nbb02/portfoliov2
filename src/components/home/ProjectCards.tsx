@@ -141,8 +141,8 @@ export function ViTechCard({ className = "" }: { className?: string }) {
           ViTech Analytics
         </h2>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
-          Dashboards, QR check-in, and role-based access for a capstone
-          programme.
+          Population dashboards, multi-dimensional filters, configurable form
+          inputs, and role-based access.
         </p>
       </div>
       <div className="relative mt-5 flex items-end justify-between gap-3">

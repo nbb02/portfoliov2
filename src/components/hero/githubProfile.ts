@@ -44,7 +44,7 @@ export const SELECTED_WORK = [
     period: "capstone",
     link: "https://nbb02.github.io/#/projects/vitech",
     blurb:
-      "Population management and analytics with dashboards, QR check-in, role-based access, and exportable reports.",
+      "Population management and analytics with dashboards, multi-dimensional filters, configurable form inputs, QR check-in, and exportable reports.",
     stack: "Laravel · React",
   },
   {

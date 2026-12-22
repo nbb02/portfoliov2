@@ -1,7 +1,10 @@
 import {
   FiBarChart2,
   FiCheckSquare,
+  FiDroplet,
+  FiEdit3,
   FiFileText,
+  FiFilter,
   FiLayout,
   FiMap,
   FiServer,
@@ -86,6 +89,21 @@ export default function ViTech() {
           title: "Reports & exports",
           text: "Printable PDFs, Excel and CSV exports, and chart-embedded documentation.",
           icon: FiFileText,
+        },
+        {
+          title: "Multi-dimensional filtering",
+          text: "Explore population data by sector, barangay, age bracket, birth month, and classification, including unclassified members.",
+          icon: FiFilter,
+        },
+        {
+          title: "Configurable form inputs",
+          text: "Admin-managed input options with required and not-applicable sectors, so repetitive member forms adapt by sector.",
+          icon: FiEdit3,
+        },
+        {
+          title: "Saved color preferences",
+          text: "Chart and sector color palettes with per-user color overrides saved to the user's config.",
+          icon: FiDroplet,
         },
         {
           title: "Program rules",
