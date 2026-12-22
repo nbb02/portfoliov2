@@ -36,8 +36,8 @@ export const SELECTED_WORK = [
     period: "2025 – 26",
     link: "https://nbb02.github.io/#/projects/logistics",
     blurb:
-      "Live location tracking, geolocation-aware dispatch, and rider–customer bidding over WebSockets with Redis Geo.",
-    stack: "Node.js · Express · MySQL · Redis · Google Maps",
+      "Public delivery booking with live tracking, shared dispatch rules, drop-off PIN verification, bidding, and payment integration.",
+    stack: "Node.js · Express · MySQL · Redis · Socket.IO · React",
   },
   {
     name: "ViTech Analytics",
@@ -147,7 +147,7 @@ export const EXPERIENCE = [
     org: "Logistics and technology company",
     period: "Sep 2025 – Mar 2026",
     detail:
-      "Realtime logistics platform (~50k users), AWS provisioning and hardening, observability stack",
+      "Delivery booking platform — dispatch rules, PIN verification, bidding, payment integration, observability, cache migration, and AWS operations",
   },
   {
     role: "Full-Stack Web Developer",
@@ -180,7 +180,7 @@ export const TIMELINE = [
   },
   {
     when: "Sep 2025",
-    what: "Software Engineer on the logistics platform — realtime dispatch, AWS infrastructure, observability.",
+    what: "Software Engineer on a delivery booking platform — dispatch rules, booking features, payments, observability, and AWS operations.",
   },
   {
     when: "May 2026",

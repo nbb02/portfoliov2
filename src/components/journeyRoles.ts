@@ -21,8 +21,8 @@ export const JOURNEY_ROLES: RoleItem[] = [
     company: "Logistics and Technology Company*",
     range: "Sep 2025 – Mar 2026",
     highlights: [
-      "Built a logistics platform for dispatching, live tracking, and rider-customer bidding.",
-      "Deployed AWS infrastructure with a Dockerized Prometheus, Grafana, and Loki stack.",
+      "Contributed to an existing public delivery booking platform with live tracking, adding business booking rules to shared dispatch, drop-off PIN verification, rider-customer bidding, payment integration, and performance work.",
+      "Operated AWS cloud infrastructure, set up and ran observability, handled a cache migration, and mentored a teammate on complex frontend flows.",
     ],
   },
   {

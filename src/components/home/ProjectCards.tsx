@@ -175,13 +175,13 @@ export function LogisticsCard({ className = "" }: { className?: string }) {
       <LogisticsArt className="absolute bottom-20 right-0 h-32 w-[58%] text-teal-200/40" />
       <div className="relative max-w-2xl">
         <p className="text-[10px] font-semibold text-teal-300">
-          Realtime platform · 2025–2026
+          Public delivery booking · 2025–2026
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">
           Logistics &amp; Realtime Booking
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
-          Dispatch, live tracking, and rider-customer bidding.
+          Live tracking, shared dispatch, and business booking rules.
         </p>
       </div>
       <div className="relative mt-6 flex items-end justify-between gap-3">

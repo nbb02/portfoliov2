@@ -36,10 +36,12 @@ const ROLES: RoleItem[] = [
     company: "Logistics and Technology Company*",
     range: "September 2025 - March 2026",
     highlights: [
-      "Built and launched a logistics platform for dispatching, live tracking, and rider-customer bidding.",
-      "Designed backend services using Node.js, Express.js, and MySQL; implemented drop-off PIN verification and rider-customer bidding features.",
-      "Deployed and managed AWS infrastructure (EC2, RDS, ElastiCache, S3, CloudFront, Lightsail) with monitoring via CloudWatch and a React-based frontend.",
-      "Implemented a Dockerized observability stack with Redis Exporter, Node Exporter, Prometheus, Grafana, Loki, and HTTP statistics monitoring for infrastructure and application visibility.",
+      "Contributed to an existing public delivery booking platform with live tracking, adding business booking rules to shared dispatch, performance work, and maintenance.",
+      "Built drop-off PIN verification and rider-customer bidding across React and TypeScript frontend flows and Node.js/Express services backed by MySQL and Redis.",
+      "Added business account support and payment integration with payment-status webhooks, and handled a cache migration.",
+      "Set up and owned observability across metrics, dashboards, logs, alerts, and application monitoring.",
+      "Operated AWS cloud infrastructure and handled performance and maintenance work.",
+      "Mentored a teammate on complex frontend flows.",
     ],
   },
   {

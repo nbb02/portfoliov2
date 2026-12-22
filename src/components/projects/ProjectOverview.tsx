@@ -50,7 +50,13 @@ type BuildNote = {
   icon: IconType
 }
 
-type BuildNotes = readonly [BuildNote, BuildNote, BuildNote]
+export type FeatureCard = {
+  title: string
+  text: string
+  icon: IconType
+}
+
+type BuildNotes = readonly BuildNote[]
 
 function BulletText({ text }: { text: string }) {
   const separator = text.indexOf(":")
@@ -101,6 +107,44 @@ function BriefBlockView({
   )
 }
 
+function OverviewCard({
+  title,
+  text,
+  icon: CardIcon,
+  index,
+}: {
+  title: string
+  text: string
+  icon: IconType
+  index: number
+}) {
+  return (
+    <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-5">
+      <CardIcon
+        size={96}
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-5 -right-4 text-teal-900/[0.05] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+      />
+      <div className="relative">
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 text-teal-700">
+            <CardIcon size={17} aria-hidden="true" />
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <h3 className="mt-4 text-base font-semibold tracking-[-0.02em] text-slate-950">
+          {title}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <TechText text={text} />
+        </p>
+      </div>
+    </article>
+  )
+}
+
 export default function ProjectOverview({
   kicker,
   title,
@@ -111,6 +155,7 @@ export default function ProjectOverview({
   iconNode,
   meta,
   brief,
+  features,
   notes,
   gallery,
   preview,
@@ -131,6 +176,7 @@ export default function ProjectOverview({
   iconNode?: ReactNode
   meta: Meta[]
   brief?: ProjectBrief
+  features?: FeatureCard[]
   notes?: BuildNotes
   gallery?: GalleryImage[]
   preview?: PreviewImage
@@ -302,6 +348,29 @@ export default function ProjectOverview({
           </div>
         )}
 
+        {features && features.length > 0 && (
+          <section className="border-t border-slate-300 pt-6">
+            <div>
+              <p className="text-sm font-semibold text-teal-700">Features</p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-slate-950">
+                Core capabilities.
+              </h2>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {features.map((feature, index) => (
+                <OverviewCard
+                  key={feature.title}
+                  title={feature.title}
+                  text={feature.text}
+                  icon={feature.icon}
+                  index={index}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {showcase}
 
         {children}
@@ -361,38 +430,15 @@ export default function ProjectOverview({
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {notes.map((note, index) => {
-                const NoteIcon = note.icon
-
-                return (
-                  <article
-                    key={note.label}
-                    className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-5"
-                  >
-                    <NoteIcon
-                      size={96}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-5 -right-4 text-teal-900/[0.05] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
-                    />
-                    <div className="relative">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 text-teal-700">
-                          <NoteIcon size={17} aria-hidden="true" />
-                        </span>
-                        <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-base font-semibold tracking-[-0.02em] text-slate-950">
-                        {note.label}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        <TechText text={note.text} />
-                      </p>
-                    </div>
-                  </article>
-                )
-              })}
+              {notes.map((note, index) => (
+                <OverviewCard
+                  key={note.label}
+                  title={note.label}
+                  text={note.text}
+                  icon={note.icon}
+                  index={index}
+                />
+              ))}
             </div>
           </section>
         )}
