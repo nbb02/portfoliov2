@@ -1,4 +1,13 @@
-import { FiBarChart2, FiFileText, FiLayout, FiSliders } from "react-icons/fi"
+import {
+  FiBarChart2,
+  FiCheckSquare,
+  FiFileText,
+  FiLayout,
+  FiMap,
+  FiServer,
+  FiSliders,
+  FiUsers,
+} from "react-icons/fi"
 import ProjectOverview from "../projects/ProjectOverview"
 
 export default function ViTech() {
@@ -52,6 +61,38 @@ export default function ViTech() {
           ],
         },
       }}
+      features={[
+        {
+          title: "Dashboards",
+          text: "Sector filters, stacked charts, and configurable panels composed per program.",
+          icon: FiLayout,
+        },
+        {
+          title: "Map exploration",
+          text: "Map popups, filters, and sortable tables over population data.",
+          icon: FiMap,
+        },
+        {
+          title: "QR check-in",
+          text: "Camera-based QR scanning for member check-in and form handling.",
+          icon: FiCheckSquare,
+        },
+        {
+          title: "Roles & audits",
+          text: "Multi-level user administration with role-based access and audit trails.",
+          icon: FiUsers,
+        },
+        {
+          title: "Reports & exports",
+          text: "Printable PDFs, Excel and CSV exports, and chart-embedded documentation.",
+          icon: FiFileText,
+        },
+        {
+          title: "Program rules",
+          text: "Threshold-based program rules configured without scattering branches through the UI.",
+          icon: FiSliders,
+        },
+      ]}
       preview={{
         src: "/assets/projects/vitech/dashboard.webp",
         alt: "ViTech analytics dashboard",
@@ -99,6 +140,11 @@ export default function ViTech() {
           label: "Exports",
           text: "Reports reuse the same data path as the screen.",
           icon: FiFileText,
+        },
+        {
+          label: "Deployment",
+          text: "Docker for reproducible local and team environments, deployed via Hostinger, DigitalOcean, and CloudPanel.",
+          icon: FiServer,
         },
       ]}
       nextHref="/projects/load-balancer-monitoring"
