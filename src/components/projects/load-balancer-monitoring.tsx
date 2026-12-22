@@ -1,4 +1,11 @@
-import { FiActivity, FiRadio, FiServer } from "react-icons/fi"
+import {
+  FiActivity,
+  FiBarChart2,
+  FiLayers,
+  FiLock,
+  FiRadio,
+  FiServer,
+} from "react-icons/fi"
 import ProjectOverview from "./ProjectOverview"
 
 export default function LoadBalancerMonitoring() {
@@ -40,8 +47,8 @@ export default function LoadBalancerMonitoring() {
         what: {
           title: "A lab that behaves like production.",
           points: [
-            "Routing: three Express replicas behind NGINX.",
-            "Realtime: Socket.IO with a Redis adapter across instances.",
+            "Routing: NGINX routes across three stateless Express backends with per-instance response headers.",
+            "Realtime: Socket.IO with a Redis adapter keeps events consistent across replicas.",
             "Failure modes: toggle instance failures and watch traffic recover.",
           ],
         },
@@ -49,11 +56,43 @@ export default function LoadBalancerMonitoring() {
           title: "Built to lose an instance.",
           points: [
             "Three stateless replicas make an instance loss boring.",
-            "A shared adapter keeps realtime events consistent across replicas.",
+            "Docker services externalize configuration and keep data in volumes, backed by PostgreSQL and Redis.",
             "Metrics and logs are wired before failures are simulated.",
           ],
         },
       }}
+      features={[
+        {
+          title: "Load balancing",
+          text: "NGINX routes traffic across three stateless Express replicas; per-instance response headers show which backend served the request.",
+          icon: FiServer,
+        },
+        {
+          title: "Realtime across replicas",
+          text: "Socket.IO carries events across instances through a shared Redis adapter.",
+          icon: FiRadio,
+        },
+        {
+          title: "JWT-protected API",
+          text: "JWT authentication protects API endpoints and the authentication flow.",
+          icon: FiLock,
+        },
+        {
+          title: "Failure simulation",
+          text: "Toggle instance failures deliberately and watch traffic recover.",
+          icon: FiActivity,
+        },
+        {
+          title: "Metrics & logs",
+          text: "Structured logs and app/HTTP metrics feed Prometheus, Grafana, Loki, and Promtail for troubleshooting.",
+          icon: FiBarChart2,
+        },
+        {
+          title: "Dockerized lab",
+          text: "Externalized configuration and persistent volumes back PostgreSQL and Redis alongside cAdvisor, Redis Exporter, Node Exporter, and HTTP statistics.",
+          icon: FiLayers,
+        },
+      ]}
       preview={{
         src: "/assets/projects/load-balancer-monitoring/Load Balancer Visualizer.webp",
         alt: "Load balancer visualizer showing traffic across backend instances",
@@ -89,17 +128,17 @@ export default function LoadBalancerMonitoring() {
       notes={[
         {
           label: "Replicas",
-          text: "Three stateless instances sit behind the proxy.",
+          text: "Three stateless instances sit behind NGINX; response headers expose which one served the request.",
           icon: FiServer,
         },
         {
           label: "Realtime",
-          text: "A shared adapter carries Socket.IO events across replicas.",
+          text: "A shared Redis adapter carries Socket.IO events across replicas.",
           icon: FiRadio,
         },
         {
-          label: "Failure",
-          text: "Instance failures are toggled on purpose, not waited for.",
+          label: "Observability",
+          text: "Prometheus, Grafana, Loki, Promtail, cAdvisor, Redis Exporter, Node Exporter, and HTTP statistics cover the stack.",
           icon: FiActivity,
         },
       ]}
